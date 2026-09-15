@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Inter } from "next/font/google";
-import { cn } from "@/lib/utils";
-import { TopHeader } from "@/components/layout/TopHeader";
-import { BottomNav } from "@/components/layout/BottomNav";
+import { cn } from "@/core/utils";
+import { TopHeader } from "@/shared/components/layout/top-header/top-header.component";
+import Providers from "@/shared/components/Providers";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -25,21 +27,27 @@ export const metadata: Metadata = {
   manifest: "/manifest.json"
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="pt-BR" className={cn("font-sans", inter.variable)}>
+    <html lang={locale} className={cn("font-sans", inter.variable)}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-[100dvh] flex flex-col`}
       >
-        <TopHeader />
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-20 md:pb-12">
-          {children}
-        </main>
-        <BottomNav />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Providers>
+            <TopHeader />
+            <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-20 md:pb-12">
+              {children}
+            </main>
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
