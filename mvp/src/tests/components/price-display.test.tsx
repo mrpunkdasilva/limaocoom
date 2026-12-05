@@ -20,7 +20,8 @@ describe("PriceDisplay", () => {
 
   it("should format price with two decimal places", () => {
     render(<PriceDisplay price={10} />);
-    expect(screen.getByText("10,00")).toBeInTheDocument();
+    // "R$" e o valor podem virar text nodes separados — usa matcher flexível
+    expect(screen.getByText(/10,00/)).toBeInTheDocument();
   });
 
   it("should render large numbers correctly", () => {

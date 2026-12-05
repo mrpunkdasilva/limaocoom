@@ -26,7 +26,9 @@ describe("ProductCard", () => {
   it("should render product image when imageUrl is provided", () => {
     render(<ProductCard product={mockProduct} />);
     const img = screen.getByRole("img", { name: mockProduct.name });
-    expect(img).toHaveAttribute("src", mockProduct.imageUrl);
+    // next/image reescreve src para /_next/image?url=...
+    const src = img.getAttribute("src") ?? "";
+    expect(src).toContain(encodeURIComponent(mockProduct.imageUrl));
   });
 
   it("should not render image when imageUrl is missing", () => {

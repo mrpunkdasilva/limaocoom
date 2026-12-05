@@ -1,5 +1,11 @@
+import { createRequire } from "node:module";
 import type { Config } from "jest";
-import nextJest from "next/jest";
+import type nextJestDefault from "next/jest";
+
+// Node ESM não resolve `next/jest` sem extensão (package exports ausente).
+// createRequire garante o caminho CJS `next/jest.js`.
+const require = createRequire(import.meta.url);
+const nextJest = require("next/jest") as typeof nextJestDefault;
 
 const createJestConfig = nextJest({ dir: "./" });
 
