@@ -13,6 +13,7 @@ import { Box } from "@/shared/components/ui/box";
 import { Minus, Plus, Trash2, Send, ShoppingCart, Ticket, Check } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { openWhatsApp } from "@/core/utils/whatsapp";
 
 interface InstallerProfile {
   name?: string;
@@ -64,11 +65,11 @@ export default function OrcamentoPage() {
     });
   };
 
-  const generateWhatsAppLink = () => {
+  const generateWhatsAppMessage = () => {
     handleSaveToHistory();
     const phone = "551132293799";
-    let text = "Olá, sou instalador e gostaria de fechar o seguinte orçamento do APP Limão.com:%0A%0A";
-    
+    let text = "Olá, sou instalador e gostaria de fechar o seguinte orçamento do APP Limão.com:\n\n";
+
     const savedProfile = typeof window !== "undefined" ? localStorage.getItem("limao-installer-profile") : null;
     let installerInfo = "";
     if (savedProfile) {
@@ -84,21 +85,21 @@ export default function OrcamentoPage() {
       }
     }
     if (installerInfo) {
-      text += `*${installerInfo}*%0A%0A`;
+      text += `*${installerInfo}*\n\n`;
     }
-    
+
     items.forEach(item => {
-      text += `- ${item.quantity}x ${item.name} (${formatCurrency(item.price)})%0A`;
+      text += `- ${item.quantity}x ${item.name} (${formatCurrency(item.price)})\n`;
     });
-    
+
     if (appliedCoupon) {
-      text += `%0A*Cupom Aplicado: ${appliedCoupon.code} (${appliedCoupon.discountPercent}% OFF)*`;
+      text += `\n*Cupom Aplicado: ${appliedCoupon.code} (${appliedCoupon.discountPercent}% OFF)*`;
     }
-    
-    text += `%0A*Total Final Limão: ${formatCurrency(subtotalWithDiscount)}*`;
-    text += "%0A%0AGostaria de negociar condições de pagamento no Pix e verificar estoque.";
-    
-    return `https://wa.me/${phone}?text=${text}`;
+
+    text += `\n*Total Final Limão: ${formatCurrency(subtotalWithDiscount)}*`;
+    text += "\n\nGostaria de negociar condições de pagamento no Pix e verificar estoque.";
+
+    return { phone, message: text };
   };
 
   if (!mounted) return null;
@@ -264,7 +265,10 @@ export default function OrcamentoPage() {
 
         <Button 
           className="w-full bg-[#25D366] hover:bg-[#1DA851] text-white py-4 px-4 text-sm sm:text-base font-bold rounded-2xl shadow-lg shadow-[#25d366]/20 transition-transform active:scale-95 min-h-14 h-auto whitespace-normal"
-          onClick={() => window.open(generateWhatsAppLink(), "_blank")}
+          onClick={() => {
+            const { phone, message } = generateWhatsAppMessage();
+            openWhatsApp(phone, message);
+          }}
         >
           <Send className="mr-2 h-5 w-5 flex-shrink-0" />
           <span className="text-center leading-snug">Enviar Orçamento para a Limão no WhatsApp</span>

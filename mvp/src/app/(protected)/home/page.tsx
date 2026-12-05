@@ -11,6 +11,7 @@ import { Stack } from "@/shared/components/ui/stack"
 import { Box as DesignBox } from "@/shared/components/ui/box"
 import { useCartStore } from "@/infrastructure/store/cart"
 import { useProducts } from "@/shared/hooks/use-products"
+import { openWhatsApp } from "@/core/utils/whatsapp"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
@@ -186,7 +187,12 @@ export default function Home() {
             variant="outline" 
             size="sm" 
             className="w-full mt-1 border-primary/40 text-primary hover:bg-primary/10 font-bold rounded-xl text-xs"
-            onClick={() => window.open("https://wa.me/551132293799?text=Olá,%20sou%20instalador%20e%20preciso%20de%20consultoria%20técnica%20para%20um%20projeto.", "_blank")}
+            onClick={() =>
+              openWhatsApp(
+                "551132293799",
+                "Olá, sou instalador e preciso de consultoria técnica para um projeto.",
+              )
+            }
           >
             Falar com Consultor Técnico
           </Button>
