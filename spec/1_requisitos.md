@@ -15,8 +15,8 @@ O aplicativo **Limão.com** é uma ferramenta voltada para instaladores parceiro
 * **RF09 - Perfil do Instalador:** O sistema deve permitir que o instalador veja seu histórico de orçamentos criados.
 
 ## 3. Requisitos Não Funcionais (RNF)
-* **RNF01 - Mobile First & PWA:** A aplicação deve ser construída prioritariamente para dispositivos móveis, podendo ser instalada como um PWA (Progressive Web App).
-* **RNF02 - Tecnologia de Frontend:** Deve ser utilizado **Next.js**, **Tailwind CSS** e a biblioteca de componentes **shadcn/ui**.
+* **RNF01 - Mobile First (Web PWA + App híbrido):** A aplicação deve ser construída prioritariamente para dispositivos móveis. O cliente web é instalável como PWA (ADR004) e existe um app híbrido nativo (Expo + WebView, ADR005) publicado nas lojas, compartilhando a mesma UI web e o mesmo BFF.
+* **RNF02 - Tecnologia de Frontend (cliente web):** O cliente web deve utilizar **Next.js**, **Tailwind CSS** e a biblioteca de componentes **shadcn/ui**. O app mobile híbrido (ADR005) reutiliza essa UI via WebView + bridge nativa em `mobile/`.
 * **RNF03 - Desempenho:** O catálogo deve carregar rapidamente, com carregamento otimizado de imagens e suporte offline básico para catálogos já acessados (Service Workers do PWA).
 * **RNF04 - Usabilidade:** A interface deve ser "touch-friendly", moderna e intuitiva para usuários operacionais (instaladores), com fluxos de no máximo 3 cliques para adicionar itens ao orçamento.
 * **RNF05 - Segurança:** As senhas dos usuários devem ser criptografadas, assegurando acesso através de tokens JWT (ou provedor confiável como NextAuth).

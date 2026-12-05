@@ -32,3 +32,15 @@
 * **Consequências:**
   * Uso otimizado do espaço, navegação via abas inferiores (BottomNav).
   * Melhor retenção de usuários.
+
+## ADR 005: App mobile híbrido (Expo + WebView) em pasta separada
+* **Status:** Aceito
+* **Contexto:** Queremos presença nas lojas de aplicativos (Google Play / App Store) sem reescrever a UI web já construída no `mvp/`. O ADR004 manteve o PWA como veículo mobile; surge a necessidade de um app instalável com shell nativo (push futuro, deep links, splash), aproveitando o padrão híbrido "web React + WebView + bridge" usado em escala por apps de e-commerce.
+* **Decisão:** Criar a pasta `mobile/` (ao lado de `mvp/`) com um shell **React Native + Expo (TypeScript)** que carrega a UI do `mvp/` via `react-native-webview`, acoplada por um **bridge tipado** (deep link WhatsApp, handoff de auth, informações de dispositivo, push no futuro). O `mvp/` (Next.js) continua como web/PWA **e BFF**; o app mobile consome a mesma UI e a mesma API. Uma UI, dois clientes.
+* **Consequências:**
+  * Reuso de ~95% da UI existente (catálogo, busca, carrinho, orçamento) — sem segunda codebase de telas.
+  * Updates de tela sem ciclo de review das lojas (o shell muda pouco; a UI vem do web).
+  * Sensação "quase nativa" (suficiente para conteúdo + formulários, que é o caso de uso do app).
+  * Apple guideline 4.2 exige valor nativo além de "site em moldura" — o bridge (deep links, push, splash) resolve.
+  * O bridge deve trafegar apenas JSON simples (ações/dados); lógica de negócio fica de um lado só.
+  * RN puro (UI nativa reescrita) fica como alternativa futura, se surgir necessidade de gestos/animações pesadas.

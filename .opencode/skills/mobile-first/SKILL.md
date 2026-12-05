@@ -10,6 +10,12 @@ Este projeto é **mobile-first por decisão arquitetural** (RNF01, ADR004 em
 **sempre desenhe para a menor tela primeiro** e só então adicione
 _enhancements_ para tablet/desktop.
 
+> **ADR005 (app híbrido):** existe também o cliente `mobile/` (Expo +
+> `react-native-webview`) que **carrega esta mesma UI** do `mvp/` via WebView.
+> As regras abaixo continuam valendo para toda a UI web — ela é o que o app
+> das lojas renderiza. Não crie UI duplicada em `mobile/`; o shell só
+> adiciona bridge nativa (deep links, auth, push).
+
 ## Regras obrigatórias
 
 1. **Breakpoints = enhancement, não base.**
@@ -58,8 +64,9 @@ _enhancements_ para tablet/desktop.
 
 ## Referências do projeto
 
-- `spec/1_requisitos.md` → RNF01 (Mobile First & PWA), RNF04 (Usabilidade)
-- `spec/3_adrs.md` → ADR004 (Strategy Mobile-First e PWA)
+- `spec/1_requisitos.md` → RNF01 (Mobile First: PWA + app híbrido), RNF04 (Usabilidade)
+- `spec/3_adrs.md` → ADR004 (Strategy Mobile-First e PWA), ADR005 (App híbrido Expo + WebView)
 - `spec/2_arquitetura.md` → §3 Padrão Arquitetural Mobile-First
 - Layout mobile padrão: `mvp/src/app/layout.tsx` (TopHeader + BottomNav)
 - Estilo de cards existente: `mvp/src/app/page.tsx`
+- App híbrido: `mobile/` (shell Expo que carrega esta UI via WebView)

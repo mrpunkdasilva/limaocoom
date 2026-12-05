@@ -1,7 +1,7 @@
 # Casos de Uso e User Stories
 
 ## 1. Atores
-* **Instalador:** Usuário primário, que baixa o app (PWA), navega pelo catálogo e monta o orçamento.
+* **Instalador:** Usuário primário, que baixa o app (PWA ou app híbrido nativo, ADR005), navega pelo catálogo e monta o orçamento.
 * **Vendedor Limão.Coom:** Recebe o contato e orçamento via WhatsApp.
 
 ---
