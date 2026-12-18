@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 
 /**
  * Pass-through simples.
@@ -9,7 +8,7 @@ import type { NextRequest } from "next/server";
  * NEXT_LOCALE / defaultLocale. O createMiddleware do next-intl reescrevia
  * para /pt-BR/... e causava 404 em todas as rotas.
  */
-export function middleware(_request: NextRequest) {
+export function middleware() {
   return NextResponse.next();
 }
 
