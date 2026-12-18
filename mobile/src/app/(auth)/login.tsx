@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 import { t } from "@/i18n";
 import { colors, spacing, typography } from "@/theme/tokens";
 
@@ -18,7 +18,6 @@ export default function LoginScreen() {
       />
       <Card>
         <CardHeader>
-          <Badge label="Limão.Coom" variant="success" />
           <CardTitle>{t("auth.loginTitle")}</CardTitle>
           <CardDescription>{t("home.subtitle")}</CardDescription>
         </CardHeader>
