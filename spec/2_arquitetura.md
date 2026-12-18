@@ -1,6 +1,6 @@
 # Arquitetura e Diagramas C4
 
-Este documento define a arquitetura técnica baseada na stack **Next.js, Tailwind CSS e shadcn/ui**, visando alta performance e modelo Mobile-First, com um segundo cliente híbrido (Expo + WebView, ADR005) consumindo o mesmo BFF.
+Este documento define a arquitetura técnica baseada na stack **Next.js, Tailwind CSS e shadcn/ui** para o cliente Web/PWA e BFF (`mvp/`), e **React Native + Expo** nativo para o cliente mobile (`mobile/`, ADR 006), ambos consumindo o mesmo BFF.
 
 ## 1. Visão Geral da Arquitetura
 A aplicação servirá como uma vitrine ágil e um gerador de orçamentos para parceiros (Instaladores B2B). Será construída como uma SSR/SSG Application utilizando o App Router do Next.js. O backend consumirá a API da loja atual (Tray / YesMarketing) ou um banco próprio espelhado para servir apenas o essencial com altíssima velocidade.
@@ -10,12 +10,12 @@ A aplicação servirá como uma vitrine ágil e um gerador de orçamentos para p
 - **Estilização:** Tailwind CSS + shadcn/ui (Radix UI)
 - **Ícones:** Lucide React
 - **PWA:** `next-pwa` para cache offline de assets e ícone na tela inicial
-- **App mobile híbrido (ADR005):** Expo + `react-native-webview` em `mobile/` — shell nativo que carrega a UI do `mvp/` via bridge tipado
+- **App mobile nativo (ADR 006):** Expo + React Native (TypeScript) em `mobile/` — UI nativa consumindo diretamente `mvp/src/app/api/*` via REST/JSON
 - **Hospedagem:** Vercel
 
 ## 3. Clientes (Dual-Client)
 
-Uma UI, dois clientes — ambos apontando para o mesmo BFF (`mvp/`):
+Dois clientes independentes consumindo o mesmo BFF (`mvp/src/app/api/*`):
 
 ```
                         ┌──────────────────────────┐
@@ -24,25 +24,24 @@ Uma UI, dois clientes — ambos apontando para o mesmo BFF (`mvp/`):
                  ┌───────────────────┴───────────────────┐
                  ▼                                       ▼
     ┌─────────────────────────┐           ┌─────────────────────────────┐
-    │  Web / PWA (mvp/)       │           │  App híbrido (mobile/)      │
-    │  Next.js + Tailwind     │           │  Expo shell + WebView       │
-    │  ADR004                 │           │  ADR005                     │
+    │  Web / PWA (mvp/)       │           │  App nativo (mobile/)       │
+    │  Next.js + Tailwind     │           │  Expo + React Native        │
+    │  ADR 004                │           │  ADR 006                    │
     └────────────┬────────────┘           └──────────────┬──────────────┘
-                 │  mesma UI web (WebView carrega mvp/)  │
-                 │  + bridge nativo (WhatsApp, auth, …)  │
+                 │  REST / JSON (cookies ou Bearer JWT)  │
                  └───────────────────┬───────────────────┘
                                      ▼
                         ┌──────────────────────────┐
                         │  BFF / API (mvp/)         │
                         │  Next.js API Routes      │
-                        │  + MongoDB               │
+                        │  + MongoDB / Tray        │
                         └──────────────────────────┘
 ```
 
 | Cliente | Pasta | Papel | UI |
 |---|---|---|---|
-| Web / PWA | `mvp/` | Site instalável, SEO, desktop | Next.js + Tailwind + shadcn |
-| App híbrido | `mobile/` | Lojas de app, shell nativo, push/deep link | WebView carregando a UI do `mvp/` |
+| Web / PWA | `mvp/` | Site instalável, SEO, desktop e BFF | Next.js + Tailwind + shadcn |
+| App nativo | `mobile/` | Lojas de app, experiência 100% nativa, offline e deep link | React Native + Expo |
 
 ---
 
@@ -50,7 +49,7 @@ Uma UI, dois clientes — ambos apontando para o mesmo BFF (`mvp/`):
 
 ## 1. Stack Tecnológica
 * **Frontend:** Next.js (App Router), React, Tailwind CSS, shadcn/ui.
-* **App mobile:** Expo (React Native + TypeScript) com `react-native-webview` e bridge tipado (`mobile/`).
+* **App mobile:** Expo (React Native + TypeScript) nativo consumindo as rotas REST do BFF (`mobile/`).
 * **Backend:** Next.js API Routes atuando como BFF (Backend For Frontend).
 * **Banco de Dados:** PostgreSQL (via TypeORM).
 * **Hospedagem:** Vercel.
@@ -110,4 +109,4 @@ C4Container
 ## 3. Padrão Arquitetural Mobile-First
 * **Responsividade Extrema:** Aplicação desenhada para telas pequenas ($< 768px$), utilizando bottom navigation bars, full-screen sheets para filtros de catálogo e swipe gestures quando cabível.
 * **Offline-Capability:** Service Workers ativados para cache de shell app e catálogo base, permitindo que instaladores em obras (com pouca internet) acessem dados recentes.
-* **Bridge do app híbrido (ADR005):** o shell em `mobile/` só trafega JSON simples (ações como `OPEN_WHATSAPP`, handoff de token, dados de dispositivo) via `postMessage`/`injectJavaScript`; a lógica de negócio permanece no web/BFF.
+* **Comunicação do app nativo (ADR 006):** o cliente em `mobile/` consome diretamente os endpoints em `mvp/src/app/api/*` via HTTP/JSON (com autenticação Bearer/JWT) e abre o WhatsApp nativamente via `Linking.openURL`.

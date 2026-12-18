@@ -34,7 +34,7 @@
   * Melhor retenção de usuários.
 
 ## ADR 005: App mobile híbrido (Expo + WebView) em pasta separada
-* **Status:** Aceito
+* **Status:** Substituído pelo ADR 006
 * **Contexto:** Queremos presença nas lojas de aplicativos (Google Play / App Store) sem reescrever a UI web já construída no `mvp/`. O ADR004 manteve o PWA como veículo mobile; surge a necessidade de um app instalável com shell nativo (push futuro, deep links, splash), aproveitando o padrão híbrido "web React + WebView + bridge" usado em escala por apps de e-commerce.
 * **Decisão:** Criar a pasta `mobile/` (ao lado de `mvp/`) com um shell **React Native + Expo (TypeScript)** que carrega a UI do `mvp/` via `react-native-webview`, acoplada por um **bridge tipado** (deep link WhatsApp, handoff de auth, informações de dispositivo, push no futuro). O `mvp/` (Next.js) continua como web/PWA **e BFF**; o app mobile consome a mesma UI e a mesma API. Uma UI, dois clientes.
 * **Consequências:**
@@ -44,3 +44,12 @@
   * Apple guideline 4.2 exige valor nativo além de "site em moldura" — o bridge (deep links, push, splash) resolve.
   * O bridge deve trafegar apenas JSON simples (ações/dados); lógica de negócio fica de um lado só.
   * RN puro (UI nativa reescrita) fica como alternativa futura, se surgir necessidade de gestos/animações pesadas.
+
+## ADR 006: Migração do App Mobile para React Native / Expo Nativo (sem WebView)
+* **Status:** Aceito (substitui ADR 005)
+* **Contexto:** Embora a abordagem híbrida com WebView (ADR 005) tenha permitido validar rapidamente a presença mobile, ela depende de uma ponte JSON (`window.limaoBridge`), apresenta limitações de fluidez nativa, offline e navegação por abas/gestos, além de manter acoplamento com cookies de sessão web.
+* **Decisão:** Remover `react-native-webview` e o bridge de `mobile/`, migrando todas as telas e fluxos de usuário do `mvp/` para **React Native + Expo (Expo Router)** nativo em `mobile/`. O `mvp/` permanece como aplicação Web/PWA e **BFF único** (`mvp/src/app/api/*`), expondo contratos REST/JSON (incluindo autenticação Bearer/JWT para o cliente nativo).
+* **Consequências:**
+  * Experiência 100% nativa (navegação, gestos, armazenamento seguro de token, persistência offline de carrinho/orçamento e deep link direto via `Linking.openURL`).
+  * Eliminação da complexidade de manutenção de WebView e ponte `postMessage`/`injectJavaScript`.
+  * Necessidade de manter paridade funcional entre as telas web do `mvp/` e as telas nativas do `mobile/`, compartilhando o mesmo BFF e regras de negócio no backend.
