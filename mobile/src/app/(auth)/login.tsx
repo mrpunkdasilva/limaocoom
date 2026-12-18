@@ -20,7 +20,7 @@ export default function LoginScreen() {
         <CardHeader>
           <Badge label="Limão.Coom" variant="success" />
           <CardTitle>{t("auth.loginTitle")}</CardTitle>
-          <CardDescription>{t("auth.loginSubtitle")}</CardDescription>
+          <CardDescription>{t("home.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Text style={styles.hint}>
@@ -31,7 +31,7 @@ export default function LoginScreen() {
             onPress={() => router.replace("/(protected)/home")}
           />
           <Button
-            title={t("auth.registerLink")}
+            title={t("auth.signUp")}
             variant="outline"
             onPress={() => router.push("/(auth)/register")}
           />

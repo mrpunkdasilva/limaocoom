@@ -13,7 +13,7 @@ export default function RegisterScreen() {
       <Card>
         <CardHeader>
           <CardTitle>{t("auth.registerTitle")}</CardTitle>
-          <CardDescription>{t("auth.registerSubtitle")}</CardDescription>
+          <CardDescription>{t("home.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Text style={styles.hint}>
