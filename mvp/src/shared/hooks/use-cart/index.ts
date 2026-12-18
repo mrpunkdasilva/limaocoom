@@ -7,8 +7,6 @@ export function useCart() {
   const removeItem = useCartStore((s) => s.removeItem);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const clearCart = useCartStore((s) => s.clearCart);
-  const getTotal = useCartStore((s) => s.getTotal);
-  const getTotalItems = useCartStore((s) => s.getTotalItems);
 
   const handleAddItem = useCallback(
     (item: Omit<CartItem, "quantity">) => addItem(item),
@@ -27,8 +25,14 @@ export function useCart() {
 
   const handleClearCart = useCallback(() => clearCart(), [clearCart]);
 
-  const total = useMemo(() => getTotal(), [items, getTotal]);
-  const totalItems = useMemo(() => getTotalItems(), [items, getTotalItems]);
+  const total = useMemo(
+    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [items]
+  );
+  const totalItems = useMemo(
+    () => items.reduce((sum, item) => sum + item.quantity, 0),
+    [items]
+  );
 
   return {
     items,

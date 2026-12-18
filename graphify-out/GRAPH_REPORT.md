@@ -1,11 +1,11 @@
 # Graph Report - limaocoom  (2026-12-18)
 
 ## Corpus Check
-- 12 files · ~61,920 words
+- 1 files · ~61,924 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 937 nodes · 2076 edges · 67 communities (43 shown, 24 thin omitted)
+- 939 nodes · 2075 edges · 69 communities (44 shown, 25 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
@@ -71,10 +71,12 @@
 - Requirements & pt-BR Locale
 - Android Icon Foreground Asset
 - Android Monochrome Icon Asset
+- Expo Favicon Asset
 - Expo Splash Screen Icon Asset
-- Generated Service Worker
 - MVP Next.js Application Doc
 - API Route Handlers
+- ADR 001 Next.js App Router
+- ADR 002 Tailwind & shadcn/ui
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 78 edges
@@ -108,7 +110,7 @@
 - **duo-app Engineering & Quality Standards** — spec_architecture_mvvm_pattern, spec_architecture_clean_arch_api, spec_architecture_zero_div_rule, spec_quality_zero_any_rule, spec_quality_testing_aaa_standard [EXTRACTED 1.00]
 - **WhatsApp Quote Checkout Flow** — spec_1_requisitos_rf08_whatsapp_integration, spec_4_casos_de_uso_use_cases [EXTRACTED 1.00]
 
-## Communities (67 total, 24 thin omitted)
+## Communities (69 total, 25 thin omitted)
 
 ### Community 0 - "PWA Workbox Service Worker"
 Cohesion: 0.07
@@ -120,27 +122,23 @@ Nodes (25): a, b(), constructor(), deleteCacheAndMetadata(), et, F, G, get() (+1
 
 ### Community 2 - "Profile MVVM Feature & Form"
 Cohesion: 0.08
-Nodes (36): ControllerResponse, createProductController(), deleteProductController(), getProductController(), updateProductController(), createProduct(), deleteProduct(), getAllProducts() (+28 more)
-
-### Community 3 - "Auth & User Service Layer"
-Cohesion: 0.08
 Nodes (33): POST(), createUser(), deleteUser(), getUserByEmail(), getUserById(), getUsers(), updateUser(), CreateUserData (+25 more)
 
-### Community 4 - "Auth, Cart & Catalog Pages"
-Cohesion: 0.09
-Nodes (24): ProfileForm(), ProfileFormProps, menuItems, useProfileForm(), useProfilePage(), Mode, useProfile(), MenuItem (+16 more)
-
-### Community 5 - "WhatsApp & Native Bridge Utils"
+### Community 3 - "Auth & User Service Layer"
 Cohesion: 0.13
 Nodes (27): ControllerResponse, createUserController(), deleteUserController(), getProfileController(), getUserByIdController(), getUsersController(), updateProfileController(), updateUserController() (+19 more)
 
-### Community 6 - "Shared Product UI Components"
+### Community 4 - "Auth, Cart & Catalog Pages"
 Cohesion: 0.06
 Nodes (32): App(), styles, mobile_app_tsx_mobile_app, { defineConfig }, expoConfig, dependencies, expo, expo-status-bar (+24 more)
 
-### Community 7 - "Admin Products & Users Pages"
-Cohesion: 0.11
-Nodes (23): cn(), CardAction(), CardDescription(), CardHeader(), CardTitle(), Center(), DialogDescription(), Separator() (+15 more)
+### Community 5 - "WhatsApp & Native Bridge Utils"
+Cohesion: 0.10
+Nodes (23): ProfileForm(), ProfileFormProps, menuItems, useProfileForm(), useProfilePage(), Mode, useProfile(), MenuItem (+15 more)
+
+### Community 6 - "Shared Product UI Components"
+Cohesion: 0.14
+Nodes (21): ControllerResponse, createProductController(), deleteProductController(), getProductController(), updateProductController(), CreateProductRequestDto, ProductQueryRequestDto, UpdateProductRequestDto (+13 more)
 
 ### Community 8 - "Tray Commerce API Adapter"
 Cohesion: 0.11
@@ -155,44 +153,48 @@ Cohesion: 0.09
 Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+13 more)
 
 ### Community 11 - "Admin Dashboard Overview"
-Cohesion: 0.10
-Nodes (20): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, expo (+12 more)
+Cohesion: 0.14
+Nodes (18): cn(), CardAction(), CardDescription(), CardHeader(), CardTitle(), Center(), DialogDescription(), EmptyState() (+10 more)
 
 ### Community 12 - "Shadcn UI Component Aliases"
 Cohesion: 0.10
-Nodes (21): dependencies, @base-ui/react, bcryptjs, class-variance-authority, clsx, dotenv, lucide-react, mongoose (+13 more)
+Nodes (20): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, expo (+12 more)
 
 ### Community 13 - "Expo App Configuration"
+Cohesion: 0.10
+Nodes (21): dependencies, @base-ui/react, bcryptjs, class-variance-authority, clsx, dotenv, lucide-react, mongoose (+13 more)
+
+### Community 14 - "MVP Runtime Dependencies"
 Cohesion: 0.20
 Nodes (13): ControllerResponse, createCategoryController(), getAllCategoriesController(), CategoryQueryRequestDto, CreateCategoryRequestDto, UpdateCategoryRequestDto, CreateCategoryStrategy, UpdateCategoryStrategy (+5 more)
 
-### Community 14 - "MVP Runtime Dependencies"
+### Community 15 - "Category API Controller & DTOs"
 Cohesion: 0.13
 Nodes (12): RawMongoCategory, RawMongoProduct, RawMongoCategory, RawMongoProduct, TrayApiResponse, TrayCategory, TrayConfig, TrayProduct (+4 more)
 
-### Community 15 - "Category API Controller & DTOs"
+### Community 16 - "DataSource Factory & Adapters"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowJs, emitDecoratorMetadata, esModuleInterop, experimentalDecorators, incremental, isolatedModules, jsx (+12 more)
 
-### Community 16 - "DataSource Factory & Adapters"
+### Community 17 - "MVP TypeScript Configuration"
 Cohesion: 0.11
 Nodes (19): devDependencies, eslint, eslint-config-next, jest, jest-environment-jsdom, postcss, tailwindcss, @testing-library/jest-dom (+11 more)
 
-### Community 17 - "MVP TypeScript Configuration"
+### Community 18 - "MVP Dev & Test Dependencies"
 Cohesion: 0.32
 Nodes (11): AdminLoading(), AdminProductsLoading(), AdminUsersLoading(), CartLoading(), KitsLoading(), ProductDetailLoading(), SearchLoading(), Skeleton() (+3 more)
 
-### Community 18 - "MVP Dev & Test Dependencies"
-Cohesion: 0.26
-Nodes (3): TrayAdapter, CategoryData, UseCategoriesReturn
-
 ### Community 19 - "Product Service Layer"
-Cohesion: 0.16
-Nodes (12): CategoryBadge(), CategoryBadgeProps, formatPrice(), PriceDisplay(), PriceDisplayProps, sizeMap, ProductCardProps, QuantitySelector() (+4 more)
+Cohesion: 0.20
+Nodes (15): createProduct(), deleteProduct(), getAllProducts(), getProductById(), getProductBySku(), searchProducts(), updateProduct(), CreateProductData (+7 more)
+
+### Community 20 - "Mobile Native Bridge Handlers"
+Cohesion: 0.22
+Nodes (6): MongoAdapter, toString(), ProductData, useProduct(), UseProductReturn, UseProductsReturn
 
 ### Community 21 - "Hybrid Mobile & Docker Specs"
-Cohesion: 0.21
-Nodes (5): toString(), ProductData, useProduct(), UseProductReturn, UseProductsReturn
+Cohesion: 0.16
+Nodes (12): CategoryBadge(), CategoryBadgeProps, formatPrice(), PriceDisplay(), PriceDisplayProps, sizeMap, ProductCardProps, QuantitySelector() (+4 more)
 
 ### Community 22 - "MongoDB DataSource Adapter"
 Cohesion: 0.24
@@ -203,82 +205,86 @@ Cohesion: 0.26
 Nodes (12): createCategory(), findAllCategories(), findCategoryById(), findCategoryByName(), createProduct(), deleteProduct(), findAllProducts(), findProductById() (+4 more)
 
 ### Community 25 - "Category & Product Repositories"
-Cohesion: 0.24
-Nodes (7): buildWhatsAppUrl(), openWhatsApp(), EmptyState(), EmptyStateProps, sizeMap, Spinner(), SpinnerProps
+Cohesion: 0.22
+Nodes (8): buildWhatsAppUrl(), openWhatsApp(), Heading(), HeadingProps, variantMap, sizeMap, Spinner(), SpinnerProps
 
 ### Community 26 - "DataSource Interface Contract"
+Cohesion: 0.22
+Nodes (7): SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetOverlay(), SheetPortal(), SheetTitle()
+
+### Community 27 - "Mobile Package Manifest"
 Cohesion: 0.28
 Nodes (7): mvp_src_app_globals, geistMono, geistSans, inter, metadata, RootLayout(), Providers()
 
-### Community 27 - "Mobile Package Manifest"
+### Community 28 - "Root Layout & Typography"
 Cohesion: 0.25
 Nodes (8): scripts, build, dev, lint, start, test, test:coverage, test:watch
 
-### Community 28 - "Root Layout & Typography"
+### Community 30 - "Categories Hook & Mapping"
 Cohesion: 0.32
 Nodes (6): EmptyProducts(), EmptyProductsProps, Text, TextProps, TextVariant, variantMap
 
-### Community 29 - "MVP NPM Scripts"
+### Community 31 - "Architecture & Quality Specs"
 Cohesion: 0.32
 Nodes (8): Clean Architecture API Pattern, duo-app Architecture Spec (MVVM & Clean Architecture), MVVM Page Pattern, Zero div in Pages and Components Rule, OpenAPI 3.0.3 Swagger Documentation Standard, Quality, Testing, Accessibility & OpenAPI Spec, Jest & React Testing Library AAA Standard, Zero any TypeScript Rule
 
-### Community 30 - "Categories Hook & Mapping"
+### Community 32 - "Jest Test Configuration"
 Cohesion: 0.29
 Nodes (6): config, createJestConfig, nextJest, require, jest, ref_node_module
 
-### Community 31 - "Architecture & Quality Specs"
+### Community 33 - "Next.js & PWA Config"
 Cohesion: 0.29
 Nodes (5): nextConfig, withNextIntl, withPWA, next-intl, next-pwa
 
-### Community 32 - "Jest Test Configuration"
+### Community 34 - "Layout Primitives (Flex)"
 Cohesion: 0.33
 Nodes (5): extends, rules, @typescript-eslint/no-explicit-any, next/core-web-vitals, next/typescript
 
-### Community 33 - "Next.js & PWA Config"
+### Community 35 - "Mobile Runtime Dependencies"
 Cohesion: 0.33
 Nodes (5): CategoryErrorResponseDto, CategoryListResponseDto, CategoryMessageResponseDto, CategoryResponseDto, CategorySingleResponseDto
 
-### Community 34 - "Layout Primitives (Flex)"
+### Community 36 - "Mobile NPM Scripts"
 Cohesion: 0.33
 Nodes (5): ProductErrorResponseDto, ProductListResponseDto, ProductMessageResponseDto, ProductResponseDto, ProductSingleResponseDto
 
-### Community 35 - "Mobile Runtime Dependencies"
+### Community 37 - "MVP ESLint Configuration"
 Cohesion: 0.33
 Nodes (5): UserErrorResponseDto, UserListResponseDto, UserMessageResponseDto, UserResponseDto, UserSingleResponseDto
 
-### Community 36 - "Mobile NPM Scripts"
+### Community 38 - "Category Response DTOs"
 Cohesion: 0.33
 Nodes (5): CustomUser, JWT, next-auth, next-auth/jwt, Session
 
-### Community 37 - "MVP ESLint Configuration"
+### Community 39 - "Product Response DTOs"
 Cohesion: 0.53
 Nodes (4): defaultLocale, Locale, localeNames, locales
 
-### Community 38 - "Category Response DTOs"
+### Community 40 - "User Response DTOs"
 Cohesion: 0.53
 Nodes (3): useDebounce(), useProductSearch(), UseProductSearchReturn
 
-### Community 39 - "Product Response DTOs"
+### Community 41 - "i18n Locale Configuration"
 Cohesion: 0.40
 Nodes (4): compilerOptions, strict, extends, expo/tsconfig.base
 
-### Community 40 - "User Response DTOs"
+### Community 42 - "Product Search & Debounce Hooks"
 Cohesion: 0.70
 Nodes (3): ProtectedLayout(), BottomNav(), NavItem()
 
-### Community 41 - "i18n Locale Configuration"
+### Community 43 - "Mobile ESLint Configuration"
+Cohesion: 0.50
+Nodes (3): mvp_src_infrastructure_store_cart_index_cartitem, mvp_src_infrastructure_store_cart_index_usecartstore, useCart()
+
+### Community 44 - "Mobile Dev Dependencies"
 Cohesion: 0.50
 Nodes (4): Limão.Coom Brand Logo, Anthropomorphic Lime Technician Mascot, Blue Ethernet Cable Coil with RJ45 Connector, Limão.Coom Wordmark (Green and Dark Gray)
 
-### Community 42 - "Product Search & Debounce Hooks"
-Cohesion: 0.50
-Nodes (3): Heading(), HeadingProps, variantMap
-
-### Community 44 - "Mobile Dev Dependencies"
+### Community 46 - "Protected Layout & BottomNav"
 Cohesion: 0.67
 Nodes (3): Blue Expo Chevron Logo Mark, Geometric Construction Grid (Concentric Circles and Dashed Axes), Default Expo App Icon (mobile/assets/icon.png)
 
-### Community 45 - "Mobile TypeScript Config"
+### Community 47 - "Limao.Coom Brand Logo Asset"
 Cohesion: 0.67
 Nodes (3): Dev Docker Compose Stack (app, mongo, mongo-express), MongoDB 7 Container (limaocoom-mongo), Production Docker App Service (limaocoom-app)
 
@@ -287,22 +293,22 @@ Nodes (3): Dev Docker Compose Stack (app, mongo, mongo-express), MongoDB 7 Conta
   spec/2_arquitetura.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **282 isolated node(s):** `ControllerResponse`, `Params`, `ControllerResponse`, `Params`, `ApiProduct` (+277 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 341 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **282 isolated node(s):** `ApiProduct`, `ApiUser`, `Stats`, `Category`, `Product` (+277 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 343 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Database (MongoDB / PostgreSQL)` and `Unified DataSource Adapter (mvp/src/core/datasources/)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `next` connect `PWA Workbox Service Worker` to `Profile MVVM Feature & Form`, `Auth & User Service Layer`, `WhatsApp & Native Bridge Utils`, `MVP ESLint Configuration`, `User Response DTOs`, `MVP Package Manifest`, `Expo App Configuration`, `Jest Setup & DOM Mocks`, `DataSource Interface Contract`, `Categories Hook & Mapping`?**
+- **Why does `next` connect `PWA Workbox Service Worker` to `Jest Test Configuration`, `Profile MVVM Feature & Form`, `Auth & User Service Layer`, `Shared Product UI Components`, `Product Response DTOs`, `MVP Package Manifest`, `Product Search & Debounce Hooks`, `MVP Runtime Dependencies`, `Admin Layout & Navigation`, `Mobile Package Manifest`?**
   _High betweenness centrality (0.157) - this node is a cross-community bridge._
-- **Why does `react` connect `PWA Workbox Service Worker` to `Auth, Cart & Catalog Pages`, `Shared Product UI Components`, `Admin Products & Users Pages`, `User Response DTOs`, `Category Response DTOs`, `MVP Dev & Test Dependencies`, `Hybrid Mobile & Docker Specs`, `Category & Product Repositories`, `Root Layout & Typography`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
-- **Why does `cn()` connect `Admin Products & Users Pages` to `PWA Workbox Service Worker`, `Product Search & Debounce Hooks`, `Expo Default App Icon Asset`, `MVP TypeScript Configuration`, `Product Service Layer`, `Category & Product Repositories`, `DataSource Interface Contract`, `Root Layout & Typography`?**
+- **Why does `react` connect `PWA Workbox Service Worker` to `Auth, Cart & Catalog Pages`, `WhatsApp & Native Bridge Utils`, `User Response DTOs`, `Product Search & Debounce Hooks`, `Admin Dashboard Overview`, `Mobile ESLint Configuration`, `Mobile Native Bridge Handlers`, `DataSource Interface Contract`, `MVP NPM Scripts`, `Categories Hook & Mapping`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `cn()` connect `Admin Dashboard Overview` to `PWA Workbox Service Worker`, `PostCSS Configuration`, `MVP Dev & Test Dependencies`, `Hybrid Mobile & Docker Specs`, `Category & Product Repositories`, `DataSource Interface Contract`, `Mobile Package Manifest`, `Categories Hook & Mapping`?**
   _High betweenness centrality (0.064) - this node is a cross-community bridge._
-- **What connects `ControllerResponse`, `Params`, `ControllerResponse` to the rest of the system?**
+- **What connects `ApiProduct`, `ApiUser`, `Stats` to the rest of the system?**
   _282 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PWA Workbox Service Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.06986506746626686 - nodes in this community are weakly interconnected._
