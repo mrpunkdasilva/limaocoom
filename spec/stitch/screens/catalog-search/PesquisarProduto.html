@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesquisar Produto — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[88px]">
+
+    <!-- Top Header (Shell: header-mobile) -->
+    <header
+      data-component-id="header-mobile"
+      data-component-type="header"
+      data-component-variant="mobile"
+      class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between"
+    >
+      <a href="../catalog-home/CatalogoInicio.html" aria-label="Limão.Coom - Início" class="shrink-0 min-h-[44px] flex items-center">
+        <img src="../../images/limaocoom-logo.png" alt="Limão.Coom" width="320" height="100" fetchpriority="high" class="h-9 w-auto object-contain" />
+      </a>
+      <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+        Parceiro B2B
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <!-- Search Input Bar -->
+      <section class="flex flex-col gap-md">
+        <h1 class="sr-only">Pesquisar equipamentos no catálogo</h1>
+        <div class="relative flex items-center">
+          <i data-lucide="search" aria-hidden="true" class="w-4 h-4 text-light-on-surface-muted absolute left-md pointer-events-none"></i>
+          <label for="search-input" class="sr-only">Buscar produto, categoria ou SKU</label>
+          <input
+            id="search-input"
+            type="search"
+            oninput="filterProducts()"
+            placeholder="Buscar produto, categoria, SKU..."
+            class="w-full h-[44px] pl-[40px] pr-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          />
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filtrar por categoria">
+          <button type="button" data-cat="Todos" aria-pressed="true" onclick="selectCategory('Todos')" class="cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button type="button" data-cat="Fibra Óptica" aria-pressed="false" onclick="selectCategory('Fibra Óptica')" class="cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Fibra Óptica</span>
+          </button>
+          <button type="button" data-cat="Cabos" aria-pressed="false" onclick="selectCategory('Cabos')" class="cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Cabos</span>
+          </button>
+          <button type="button" data-cat="A/V" aria-pressed="false" onclick="selectCategory('A/V')" class="cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">A/V</span>
+          </button>
+          <button type="button" data-cat="Redes/AP" aria-pressed="false" onclick="selectCategory('Redes/AP')" class="cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Redes/AP</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Count + List -->
+      <section class="flex flex-col gap-md" aria-label="Resultados da pesquisa">
+        <span id="results-count" role="status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">
+          4 produto(s) encontrado(s)
+        </span>
+
+        <!-- Product Results List -->
+        <div id="results-list" class="grid grid-cols-1 gap-lg">
+
+          <!-- Result 1 -->
+          <article data-category="Cabos" data-search="cabo cat6 u/utp 305m furukawa azul cab-cat6-305az" class="product-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center gap-md">
+            <a href="../catalog-product-detail/DetalheProduto.html" class="flex items-center gap-md flex-1 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <i data-lucide="cable" aria-hidden="true" class="w-7 h-7"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0 flex-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">CAB-CAT6-305AZ</span>
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cabo Cat.6 U/UTP 305m Furukawa</h2>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 849,90</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onclick="addSearchItem('Cabo Cat.6 U/UTP 305m')"
+              aria-label="Adicionar Cabo Cat.6 U/UTP 305m ao orçamento"
+              class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-brand-primary-hover flex items-center justify-center shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-5 h-5"></i>
+            </button>
+          </article>
+
+          <!-- Result 2 -->
+          <article data-category="Fibra Óptica" data-search="cabo fibra optica 12fo drop sm-g652d fo-12f-drop" class="product-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center gap-md">
+            <a href="../catalog-product-detail/DetalheProduto.html" class="flex items-center gap-md flex-1 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                <i data-lucide="sparkles" aria-hidden="true" class="w-7 h-7"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0 flex-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">FO-12F-DROP</span>
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fibra Óptica 12FO Drop SM 1000m</h2>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 1.240,00</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onclick="addSearchItem('Fibra Óptica 12FO Drop')"
+              aria-label="Adicionar Fibra Óptica 12FO Drop ao orçamento"
+              class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-brand-primary-hover flex items-center justify-center shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-5 h-5"></i>
+            </button>
+          </article>
+
+          <!-- Result 3 -->
+          <article data-category="Redes/AP" data-search="switch 24 portas gigabit poe+ gerenciavel sw-24g-poe" class="product-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center gap-md">
+            <a href="../catalog-product-detail/DetalheProduto.html" class="flex items-center gap-md flex-1 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                <i data-lucide="server" aria-hidden="true" class="w-7 h-7"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0 flex-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SW-24G-POE</span>
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Switch 24 Portas Gigabit PoE+</h2>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 1.890,00</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onclick="addSearchItem('Switch 24 Portas PoE+')"
+              aria-label="Adicionar Switch 24 Portas PoE+ ao orçamento"
+              class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-brand-primary-hover flex items-center justify-center shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-5 h-5"></i>
+            </button>
+          </article>
+
+          <!-- Result 4 -->
+          <article data-category="A/V" data-search="cabo hdmi 2.1 4k 120hz blindado 15m hdmi-4k-15m" class="product-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center gap-md">
+            <a href="../catalog-product-detail/DetalheProduto.html" class="flex items-center gap-md flex-1 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <i data-lucide="monitor-play" aria-hidden="true" class="w-7 h-7"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0 flex-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">HDMI-4K-15M</span>
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cabo HDMI 2.1 4K Blindado 15m</h2>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 219,90</span>
+              </div>
+            </a>
+            <button
+              type="button"
+              onclick="addSearchItem('Cabo HDMI 2.1 4K 15m')"
+              aria-label="Adicionar Cabo HDMI 2.1 4K 15m ao orçamento"
+              class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-brand-primary-hover flex items-center justify-center shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-5 h-5"></i>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Empty Results State -->
+      <section id="search-empty" hidden class="p-xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col items-center text-center gap-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">
+          Nenhum produto encontrado com o termo informado.
+        </p>
+        <button type="button" onclick="resetSearch()" class="h-[44px] px-lg rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Limpar filtros</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="search-toast" hidden role="status" aria-live="polite" class="fixed bottom-[76px] left-xl right-xl z-40 p-md rounded-lg bg-light-on-surface text-light-surface flex items-center justify-between gap-md shadow-md">
+      <div class="flex items-center gap-sm">
+        <i data-lucide="check-circle-2" aria-hidden="true" class="w-4 h-4 text-light-primary-container shrink-0"></i>
+        <span id="search-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm">Adicionado ao orçamento</span>
+      </div>
+      <a href="../catalog-cart/OrcamentoItens.html" class="font-label text-label-sm text-light-primary-container underline shrink-0 min-h-[44px] flex items-center">
+        <span data-design-text-token="label-sm">Ver itens</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação do aplicativo" class="fixed bottom-0 left-0 right-0 z-30 h-16 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 items-center">
+      <a href="../catalog-home/CatalogoInicio.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="home" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="PesquisarProduto.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-primary">
+        <i data-lucide="search" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Busca</span>
+      </a>
+      <a href="../catalog-cart/OrcamentoItens.html" class="relative flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <div class="relative">
+          <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+          <span id="nav-cart-count" data-design-text-token="label-sm" class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orçamento</span>
+      </a>
+      <a href="../profile-view/PerfilInstalador.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let selectedCategory = 'Todos';
+    let cartCount = 2;
+    let toastTimer = null;
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        const isActive = btn.dataset.cat === cat;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'cat-pill inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change';
+      });
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.product-item').forEach((item) => {
+        const matchesCat = selectedCategory === 'Todos' || item.dataset.category === selectedCategory;
+        const matchesQuery = q === '' || item.dataset.search.includes(q);
+        const show = matchesCat && matchesQuery;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      document.getElementById('results-count').textContent = visible + ' produto(s) encontrado(s)';
+      document.getElementById('search-empty').hidden = visible > 0;
+    }
+
+    function resetSearch() {
+      document.getElementById('search-input').value = '';
+      selectCategory('Todos');
+    }
+
+    function addSearchItem(name) {
+      cartCount += 1;
+      document.getElementById('nav-cart-count').textContent = String(cartCount);
+      const toast = document.getElementById('search-toast');
+      document.getElementById('search-toast-text').textContent = name + ' adicionado';
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

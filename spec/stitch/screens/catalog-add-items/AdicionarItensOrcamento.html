@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adicionar Itens ao Orçamento — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[104px]">
+
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../catalog-cart/OrcamentoItens.html" aria-label="Voltar para o orçamento" class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary transition-colors duration-state-change shrink-0">
+          <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">
+          Adicionar Itens
+        </h1>
+      </div>
+      <button type="button" onclick="resetAll()" class="min-h-[44px] px-sm rounded-lg text-light-on-surface-muted hover:text-light-error font-label text-label-sm shrink-0">
+        <span data-design-text-token="label-sm">Zerar</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <!-- Project / Quote Name -->
+      <section class="flex flex-col gap-sm">
+        <label for="quote-title" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+          Nome do orçamento
+        </label>
+        <input
+          id="quote-title"
+          type="text"
+          value="Obra Escritório Paulista"
+          class="w-full h-[48px] px-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+        />
+      </section>
+
+      <!-- Filter Bar -->
+      <section class="flex flex-col gap-lg">
+        <div class="relative flex items-center">
+          <i data-lucide="search" aria-hidden="true" class="w-4 h-4 text-light-on-surface-muted absolute left-md pointer-events-none"></i>
+          <label for="quick-filter" class="sr-only">Filtrar itens por nome ou SKU</label>
+          <input
+            id="quick-filter"
+            type="search"
+            oninput="filterItems()"
+            placeholder="Filtrar por nome ou SKU..."
+            class="w-full h-[48px] pl-[40px] pr-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          />
+        </div>
+
+        <!-- Bulk Add List -->
+        <div class="flex flex-col gap-md" role="list" aria-label="Equipamentos disponíveis">
+
+          <!-- Item 1 -->
+          <div data-search="cabo cat.6 u/utp 305m furukawa cab-cat6-305az" class="bulk-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center justify-between gap-md" role="listitem">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">CAB-CAT6-305AZ</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cabo Cat.6 U/UTP 305m Furukawa</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 849,90</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle shrink-0">
+              <button type="button" onclick="stepItem(0, -1)" aria-label="Diminuir Cabo Cat.6" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-0" data-design-text-token="mono-md" class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums">2</span>
+              <button type="button" onclick="stepItem(0, 1)" aria-label="Aumentar Cabo Cat.6" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div data-search="switch 24 portas gigabit poe+ sw-24g-poe" class="bulk-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center justify-between gap-md" role="listitem">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SW-24G-POE</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Switch 24 Portas Gigabit PoE+</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 1.890,00</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle shrink-0">
+              <button type="button" onclick="stepItem(1, -1)" aria-label="Diminuir Switch 24 Portas" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-1" data-design-text-token="mono-md" class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+              <button type="button" onclick="stepItem(1, 1)" aria-label="Aumentar Switch 24 Portas" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div data-search="conector rj45 cat.6 100un rj45-c6-100" class="bulk-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center justify-between gap-md" role="listitem">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">RJ45-C6-100</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Conector RJ45 Cat.6 (100un)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 118,00</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle shrink-0">
+              <button type="button" onclick="stepItem(2, -1)" aria-label="Diminuir Conector RJ45" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-2" data-design-text-token="mono-md" class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+              <button type="button" onclick="stepItem(2, 1)" aria-label="Aumentar Conector RJ45" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div data-search="fibra optica 12fo drop sm 1000m fo-12f-drop" class="bulk-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center justify-between gap-md" role="listitem">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">FO-12F-DROP</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fibra Óptica 12FO Drop SM 1000m</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 1.240,00</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle shrink-0">
+              <button type="button" onclick="stepItem(3, -1)" aria-label="Diminuir Fibra Óptica 12FO" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-3" data-design-text-token="mono-md" class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+              <button type="button" onclick="stepItem(3, 1)" aria-label="Aumentar Fibra Óptica 12FO" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div data-search="access point wi-fi 6 pro ap-wifi6-pro" class="bulk-item p-lg rounded-xl bg-light-surface border border-light-outline-variant flex items-center justify-between gap-md" role="listitem">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">AP-WIFI6-PRO</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Access Point Wi-Fi 6 Dual Band</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">R$ 689,00</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle shrink-0">
+              <button type="button" onclick="stepItem(4, -1)" aria-label="Diminuir Access Point Wi-Fi 6" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <span id="qty-4" data-design-text-token="mono-md" class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+              <button type="button" onclick="stepItem(4, 1)" aria-label="Aumentar Access Point Wi-Fi 6" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Summary Footer (Task Flow: no root tabs) -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 px-lg py-md bg-light-surface border-t border-light-outline-variant flex items-center justify-between gap-md">
+      <div class="flex flex-col">
+        <span id="footer-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">3 itens selecionados</span>
+        <span id="footer-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 3.589,80</span>
+      </div>
+      <a
+        href="../catalog-cart/OrcamentoItens.html"
+        class="h-[44px] px-lg rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-lg flex items-center justify-center gap-xs shrink-0 transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-lg">Confirmar</span>
+        <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const catalog = [
+      { price: 849.90, qty: 2 },
+      { price: 1890.00, qty: 1 },
+      { price: 118.00, qty: 0 },
+      { price: 1240.00, qty: 0 },
+      { price: 689.00, qty: 0 }
+    ];
+
+    function formatBRL(value) {
+      return 'R$ ' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function updateSummary() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      catalog.forEach((item, idx) => {
+        document.getElementById('qty-' + idx).textContent = String(item.qty);
+        totalQty += item.qty;
+        totalPrice += item.qty * item.price;
+      });
+      document.getElementById('footer-count').textContent =
+        totalQty + (totalQty === 1 ? ' item selecionado' : ' itens selecionados');
+      document.getElementById('footer-total').textContent = formatBRL(totalPrice);
+    }
+
+    function stepItem(idx, delta) {
+      catalog[idx].qty = Math.max(0, catalog[idx].qty + delta);
+      updateSummary();
+    }
+
+    function resetAll() {
+      catalog.forEach((item) => { item.qty = 0; });
+      updateSummary();
+    }
+
+    function filterItems() {
+      const q = document.getElementById('quick-filter').value.trim().toLowerCase();
+      document.querySelectorAll('.bulk-item').forEach((row) => {
+        row.hidden = q !== '' && !row.dataset.search.includes(q);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

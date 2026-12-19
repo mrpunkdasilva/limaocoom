@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhe do Produto — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[144px]">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../catalog-home/CatalogoInicio.html" aria-label="Voltar para o catálogo" class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary transition-colors duration-state-change">
+          <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+        </a>
+        <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          Cabos &amp; Conectividade
+        </span>
+      </div>
+      <a href="../catalog-cart/OrcamentoItens.html" aria-label="Ver orçamento atual" class="relative w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary transition-colors duration-state-change">
+        <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+        <span id="header-cart-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <!-- Product Visual Stage -->
+      <section class="p-xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col items-center justify-center gap-md relative">
+        <span data-design-text-token="label-sm" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+          <i data-lucide="check" aria-hidden="true" class="w-3.5 h-3.5"></i>
+          Pronta entrega B2B
+        </span>
+        <div class="w-28 h-28 rounded-2xl bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-secondary">
+          <i data-lucide="cable" aria-hidden="true" class="w-14 h-14"></i>
+        </div>
+      </section>
+
+      <!-- SKU, Title & Installer Price -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SKU: CAB-CAT6-305AZ</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Cabo de Rede Cat.6 U/UTP 305m Furukawa Sohoplus Azul
+          </h1>
+        </div>
+
+        <div class="p-xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Preço para Instalador</span>
+          <div class="flex items-baseline gap-sm">
+            <span data-design-text-token="headline-xl" class="font-headline text-headline-xl text-light-on-primary-container tabular-nums">R$ 807,40</span>
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">5% OFF no PIX</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">
+            ou R$ 849,90 em até 6x de R$ 141,65 sem juros
+          </p>
+        </div>
+      </section>
+
+      <!-- Technical Description -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+          Descrição Técnica
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+          Cabo para redes internas de alta velocidade com condutores 100% cobre 23AWG. Ideal para cabeamento estruturado Gigabit Ethernet, câmeras IP PoE+ e pontos de acesso corporativos.
+        </p>
+      </section>
+
+      <!-- Progressive Disclosure: Link to Full Technical Specs & Cross-sell -->
+      <a
+        href="../catalog-product-specs/EspecificacoesProduto.html"
+        class="p-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant hover:bg-light-surface-secondary flex items-center justify-between gap-md min-h-[44px] transition-colors duration-state-change"
+      >
+        <div class="flex items-center gap-md min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+            <i data-lucide="sliders-horizontal" aria-hidden="true" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ficha técnica e compatíveis</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Homologação Anatel, medidas e conectores</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" aria-hidden="true" class="w-5 h-5 text-light-on-surface-muted shrink-0"></i>
+      </a>
+
+      <!-- Compare with similar product -->
+      <a
+        href="../catalog-compare/CompararProdutos.html"
+        class="p-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant hover:bg-light-surface-secondary flex items-center justify-between gap-md min-h-[44px] transition-colors duration-state-change"
+      >
+        <div class="flex items-center gap-md min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+            <i data-lucide="arrow-left-right" aria-hidden="true" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Comparar com similar</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Veja preço no PIX e bitola lado a lado</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" aria-hidden="true" class="w-5 h-5 text-light-on-surface-muted shrink-0"></i>
+      </a>
+    </main>
+
+    <!-- Sticky Action Bar above BottomNav -->
+    <div class="fixed bottom-16 left-0 right-0 z-30 px-xl py-sm bg-light-surface border-t border-light-outline-variant flex items-center gap-sm">
+      <button
+        type="button"
+        onclick="incrementQuote()"
+        class="flex-1 h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-lg flex items-center justify-center gap-sm transition-colors duration-state-change"
+      >
+        <i data-lucide="plus-circle" aria-hidden="true" class="w-4 h-4"></i>
+        <span data-design-text-token="label-lg">Adicionar ao Orçamento</span>
+      </button>
+      <a
+        href="../catalog-cart/OrcamentoItens.html"
+        class="h-[44px] px-md rounded-lg bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm flex items-center justify-center gap-xs shrink-0"
+      >
+        <span data-design-text-token="label-sm">Ver (<span id="sticky-cart-count" class="tabular-nums">2</span>)</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação do aplicativo" class="fixed bottom-0 left-0 right-0 z-30 h-16 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 items-center">
+      <a href="../catalog-home/CatalogoInicio.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-primary">
+        <i data-lucide="home" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../catalog-search/PesquisarProduto.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="search" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Busca</span>
+      </a>
+      <a href="../catalog-cart/OrcamentoItens.html" class="relative flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <div class="relative">
+          <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+          <span id="nav-cart-count" data-design-text-token="label-sm" class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orçamento</span>
+      </a>
+      <a href="../profile-view/PerfilInstalador.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let count = 2;
+    function incrementQuote() {
+      count += 1;
+      document.getElementById('header-cart-count').textContent = String(count);
+      document.getElementById('sticky-cart-count').textContent = String(count);
+      document.getElementById('nav-cart-count').textContent = String(count);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

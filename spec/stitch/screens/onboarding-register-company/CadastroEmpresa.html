@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados da Empresa - Limão.Coom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-md focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto px-lg py-lg flex flex-col justify-between">
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between gap-md">
+      <a
+        href="../onboarding-register/CadastroParceiro.html"
+        aria-label="Voltar para dados de acesso"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-subtle text-light-on-surface hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline transition-colors duration-state-change"
+      >
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+      </a>
+      <div class="flex items-center gap-xs flex-1 max-w-[120px]" aria-label="Etapa 2 de 2">
+        <span class="h-1.5 flex-1 rounded-full bg-light-primary"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-primary"></span>
+      </div>
+      <span class="w-[44px]" aria-hidden="true"></span>
+    </header>
+
+    <main id="content" class="flex flex-col gap-xl my-auto py-lg">
+      <!-- Brand & Title -->
+      <section class="flex flex-col items-center text-center gap-md">
+        <img
+          src="../../images/limaocoom-logo.png"
+          alt="Limão.Coom"
+          width="320"
+          height="100"
+          fetchpriority="high"
+          class="h-[48px] w-auto object-contain"
+        />
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-xl" class="font-headline text-headline-xl text-light-on-surface">
+            Dados profissionais
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Opcional para notas e condições de parceiro
+          </p>
+        </div>
+      </section>
+
+      <!-- Step 2: Optional Company or Self-Employed Details -->
+      <form
+        class="flex flex-col gap-md"
+        onsubmit="event.preventDefault();"
+      >
+        <!-- Document Type Toggle (CPF vs CNPJ) -->
+        <div class="grid grid-cols-2 gap-sm" role="group" aria-label="Tipo de cadastro">
+          <button
+            id="doc-type-cnpj"
+            type="button"
+            aria-pressed="true"
+            onclick="setDocType('cnpj')"
+            class="min-h-[44px] px-md py-xs rounded-lg border border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-sm flex items-center justify-center transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-sm">Tenho CNPJ</span>
+          </button>
+          <button
+            id="doc-type-cpf"
+            type="button"
+            aria-pressed="false"
+            onclick="setDocType('cpf')"
+            class="min-h-[44px] px-md py-xs rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-sm flex items-center justify-center transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-sm">Sou autônomo (CPF)</span>
+          </button>
+        </div>
+
+        <label for="reg-doc" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span id="reg-doc-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">CNPJ</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-md text-light-on-surface-muted pointer-events-none">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            </span>
+            <input
+              id="reg-doc"
+              type="text"
+              placeholder="00.000.000/0001-00"
+              inputmode="numeric"
+              class="h-[48px] w-full pl-[40px] pr-md rounded-lg bg-light-surface-subtle text-light-on-surface placeholder:text-light-on-surface-muted border border-light-outline-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-mono text-mono-sm transition-colors duration-state-change"
+            >
+          </div>
+        </label>
+
+        <label id="reg-company-wrap" for="reg-company" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span id="reg-company-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Empresa</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-md text-light-on-surface-muted pointer-events-none">
+              <i data-lucide="building-2" class="w-4 h-4"></i>
+            </span>
+            <input
+              id="reg-company"
+              type="text"
+              placeholder="Silva Redes LTDA"
+              autocomplete="organization"
+              class="h-[48px] w-full pl-[40px] pr-md rounded-lg bg-light-surface-subtle text-light-on-surface placeholder:text-light-on-surface-muted border border-light-outline-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md transition-colors duration-state-change"
+            >
+          </div>
+        </label>
+
+        <label for="reg-phone" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">WhatsApp</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-md text-light-on-surface-muted pointer-events-none">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </span>
+            <input
+              id="reg-phone"
+              type="tel"
+              placeholder="(11) 99999-0000"
+              autocomplete="tel"
+              inputmode="tel"
+              class="h-[48px] w-full pl-[40px] pr-md rounded-lg bg-light-surface-subtle text-light-on-surface placeholder:text-light-on-surface-muted border border-light-outline-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md transition-colors duration-state-change"
+            >
+          </div>
+        </label>
+
+        <!-- COMPONENT: button-primary -->
+        <a
+          href="../onboarding-register-success/CadastroSucesso.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full mt-sm inline-flex items-center justify-center gap-sm h-[48px] px-lg rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Criar Conta</span>
+        </a>
+
+        <a
+          href="../onboarding-register-success/CadastroSucesso.html"
+          class="w-full inline-flex items-center justify-center min-h-[44px] font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
+        >
+          Pular esta etapa
+        </a>
+      </form>
+      <script>
+        function setDocType(type) {
+          const isCnpj = type === 'cnpj';
+          const btnCnpj = document.getElementById('doc-type-cnpj');
+          const btnCpf = document.getElementById('doc-type-cpf');
+          const docLabel = document.getElementById('reg-doc-label');
+          const docInput = document.getElementById('reg-doc');
+          const compLabel = document.getElementById('reg-company-label');
+          const compInput = document.getElementById('reg-company');
+
+          btnCnpj.setAttribute('aria-pressed', String(isCnpj));
+          btnCpf.setAttribute('aria-pressed', String(!isCnpj));
+
+          if (isCnpj) {
+            btnCnpj.className = 'min-h-[44px] px-md py-xs rounded-lg border border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-sm flex items-center justify-center transition-colors duration-state-change';
+            btnCpf.className = 'min-h-[44px] px-md py-xs rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-sm flex items-center justify-center transition-colors duration-state-change';
+            docLabel.textContent = 'CNPJ';
+            docInput.placeholder = '00.000.000/0001-00';
+            compLabel.textContent = 'Empresa';
+            compInput.placeholder = 'Silva Redes LTDA';
+          } else {
+            btnCpf.className = 'min-h-[44px] px-md py-xs rounded-lg border border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-sm flex items-center justify-center transition-colors duration-state-change';
+            btnCnpj.className = 'min-h-[44px] px-md py-xs rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-sm flex items-center justify-center transition-colors duration-state-change';
+            docLabel.textContent = 'CPF';
+            docInput.placeholder = '000.000.000-00';
+            compLabel.textContent = 'Nome profissional (opcional)';
+            compInput.placeholder = 'Ex.: Gustavo Instalações';
+          }
+        }
+      </script>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="text-center pt-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">
+        Já tem uma conta?
+        <a href="../onboarding-login/LoginParceiro.html" class="inline-flex items-center min-h-[44px] px-xs font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          Entrar
+        </a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
