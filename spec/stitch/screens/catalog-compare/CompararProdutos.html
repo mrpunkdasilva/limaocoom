@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparar Produtos — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Contextual Header (Task Flow) -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md min-w-0">
+        <a
+          href="../catalog-product-detail/DetalheProduto.html"
+          aria-label="Voltar para Detalhe do Produto"
+          class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary shrink-0 transition-colors duration-state-change"
+        >
+          <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">
+            Comparar Produtos
+          </h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">
+            2 cabos Cat.6 selecionados
+          </span>
+        </div>
+      </div>
+
+      <a
+        href="../catalog-cart/OrcamentoItens.html"
+        aria-label="Ver orçamento atual"
+        class="relative w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary shrink-0 transition-colors duration-state-change"
+      >
+        <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+        <span id="header-cart-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-xl pb-2xl">
+
+      <!-- Stacked Full-Width Product Cards -->
+      <section aria-label="Produtos comparados" class="flex flex-col gap-md">
+        <!-- Product A -->
+        <article class="p-lg rounded-xl bg-light-surface-subtle border-2 border-light-primary flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-start gap-md min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-secondary shrink-0">
+                <i data-lucide="cable" aria-hidden="true" class="w-6 h-6"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                    Produto 1 · Atual
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">CAB-CAT6-305AZ</span>
+                </div>
+                <h2 data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface">
+                  Furukawa Sohoplus 305m
+                </h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-md pt-sm border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary-container tabular-nums">R$ 807,40</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">no PIX (5% OFF)</span>
+            </div>
+            <button
+              type="button"
+              onclick="addToQuote('Furukawa Sohoplus 305m')"
+              class="min-h-[44px] px-lg rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-lg inline-flex items-center justify-center gap-xs shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+              <span data-design-text-token="label-lg">Orçar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product B -->
+        <article class="p-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-start gap-md min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-secondary shrink-0">
+                <i data-lucide="cable" aria-hidden="true" class="w-6 h-6"></i>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                    Produto 2 · Menor preço
+                  </span>
+                  <span id="prod-b-sku" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">CAB-CAT6-305IB</span>
+                </div>
+                <h2 id="prod-b-name" data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface">
+                  Intelbras CAT6 305m
+                </h2>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="swapSecondProduct()"
+              aria-label="Trocar segundo produto"
+              class="min-h-[44px] px-md rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="arrow-left-right" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-sm">Trocar</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-md pt-sm border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span id="prod-b-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary-container tabular-nums">R$ 749,90</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">no PIX (5% OFF)</span>
+            </div>
+            <button
+              type="button"
+              onclick="addSelectedB()"
+              class="min-h-[44px] px-lg rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-lg inline-flex items-center justify-center gap-xs shrink-0 transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+              <span data-design-text-token="label-lg">Orçar</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section Header + Filter -->
+      <section class="flex items-center justify-between gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+          Diferenças técnicas
+        </h2>
+        <button
+          id="diff-toggle"
+          type="button"
+          aria-pressed="false"
+          onclick="toggleDifferences()"
+          class="min-h-[44px] px-md py-xs rounded-full bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change"
+        >
+          <i data-lucide="filter" aria-hidden="true" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm">Só diferenças</span>
+        </button>
+      </section>
+
+      <!-- Spacious Spec Comparison Cards -->
+      <section aria-label="Especificações comparadas" class="flex flex-col gap-md">
+        <!-- Card 1: Price -->
+        <article class="compare-row p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md" data-diff="true">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Preço no PIX
+            </span>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              Diferente
+            </span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Furukawa Sohoplus</span>
+              <span data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface tabular-nums">R$ 807,40</span>
+            </div>
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-primary-container">
+              <span class="prod-b-short font-label text-label-lg text-light-on-primary-container" data-design-text-token="label-lg">Intelbras CAT6</span>
+              <span id="row-b-price" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container tabular-nums">
+                R$ 749,90 (-R$ 57,50)
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Conductor Gauge -->
+        <article class="compare-row p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md" data-diff="true">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Bitola do condutor
+            </span>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              Diferente
+            </span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Furukawa Sohoplus</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">23 AWG (100% cobre)</span>
+            </div>
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span class="prod-b-short font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Intelbras CAT6</span>
+              <span id="row-b-awg" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">24 AWG (100% cobre)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Max Speed -->
+        <article class="compare-row p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md" data-diff="true">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Velocidade máxima
+            </span>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              Diferente
+            </span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Furukawa Sohoplus</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Até 10 Gbps (55m)</span>
+            </div>
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span class="prod-b-short font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Intelbras CAT6</span>
+              <span id="row-b-speed" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Até 1 Gbps (100m)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Anatel -->
+        <article class="compare-row p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md" data-diff="false">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Homologação Anatel
+            </span>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-surface-secondary text-light-on-surface-muted font-label text-label-sm">
+              Igual nos dois
+            </span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Furukawa Sohoplus</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sim, certificado</span>
+            </div>
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span class="prod-b-short font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Intelbras CAT6</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sim, certificado</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Availability -->
+        <article class="compare-row p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md" data-diff="false">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Disponibilidade
+            </span>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-surface-secondary text-light-on-surface-muted font-label text-label-sm">
+              Igual nos dois
+            </span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Furukawa Sohoplus</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pronta entrega</span>
+            </div>
+            <div class="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-subtle">
+              <span class="prod-b-short font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Intelbras CAT6</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pronta entrega</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Feedback Banner + Go to Cart -->
+      <div id="compare-toast" role="status" aria-live="polite" hidden class="p-lg rounded-xl bg-light-primary-container border border-light-primary flex items-center justify-between gap-md">
+        <span id="compare-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">
+          Adicionado ao orçamento!
+        </span>
+        <a href="../catalog-cart/OrcamentoItens.html" class="min-h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center shrink-0">
+          <span data-design-text-token="label-sm">Ver orçamento</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    let cartCount = 2;
+    let onlyDiff = false;
+    let altIndex = 0;
+
+    const alternatives = [
+      {
+        sku: 'CAB-CAT6-305IB',
+        name: 'Intelbras CAT6 305m',
+        shortName: 'Intelbras CAT6',
+        price: 'R$ 749,90',
+        diffPrice: 'R$ 749,90 (-R$ 57,50)',
+        awg: '24 AWG (100% cobre)',
+        speed: 'Até 1 Gbps (100m)'
+      },
+      {
+        sku: 'CAB-CAT6-305NX',
+        name: 'Nexans Essential 305m',
+        shortName: 'Nexans Essential',
+        price: 'R$ 789,00',
+        diffPrice: 'R$ 789,00 (-R$ 18,40)',
+        awg: '23 AWG (100% cobre)',
+        speed: 'Até 10 Gbps (55m)'
+      }
+    ];
+
+    function toggleDifferences() {
+      onlyDiff = !onlyDiff;
+      const btn = document.getElementById('diff-toggle');
+      btn.setAttribute('aria-pressed', String(onlyDiff));
+      btn.className = onlyDiff
+        ? 'min-h-[44px] px-md py-xs rounded-full bg-light-primary-container border border-light-primary text-light-on-primary-container font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change'
+        : 'min-h-[44px] px-md py-xs rounded-full bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change';
+
+      document.querySelectorAll('.compare-row[data-diff="false"]').forEach((row) => {
+        row.hidden = onlyDiff;
+      });
+    }
+
+    function swapSecondProduct() {
+      altIndex = (altIndex + 1) % alternatives.length;
+      const item = alternatives[altIndex];
+      document.getElementById('prod-b-sku').textContent = item.sku;
+      document.getElementById('prod-b-name').textContent = item.name;
+      document.getElementById('prod-b-price').textContent = item.price;
+      document.getElementById('row-b-price').textContent = item.diffPrice;
+      document.getElementById('row-b-awg').textContent = item.awg;
+      document.getElementById('row-b-speed').textContent = item.speed;
+      document.querySelectorAll('.prod-b-short').forEach((el) => {
+        el.textContent = item.shortName;
+      });
+    }
+
+    function addToQuote(productName) {
+      cartCount += 1;
+      document.getElementById('header-cart-count').textContent = String(cartCount);
+      const toast = document.getElementById('compare-toast');
+      document.getElementById('compare-toast-text').textContent = productName + ' adicionado!';
+      toast.hidden = false;
+    }
+
+    function addSelectedB() {
+      addToQuote(alternatives[altIndex].name);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

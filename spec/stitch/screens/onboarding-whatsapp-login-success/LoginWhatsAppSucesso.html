@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login WhatsApp Sucesso - Limão.Coom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-md focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto px-lg py-lg flex flex-col justify-between">
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between gap-md">
+      <a
+        href="../onboarding-login/LoginParceiro.html"
+        aria-label="Voltar para login"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-subtle text-light-on-surface hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline transition-colors duration-state-change shrink-0"
+      >
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+      </a>
+      <img
+        src="../../images/limaocoom-logo.png"
+        alt="Limão.Coom"
+        width="320"
+        height="100"
+        fetchpriority="high"
+        class="h-8 w-auto object-contain"
+      />
+      <span class="w-[44px] shrink-0" aria-hidden="true"></span>
+    </header>
+
+    <!-- WhatsApp OTP Success -->
+    <main id="content" class="flex flex-col gap-xl my-auto py-lg">
+      <section class="flex flex-col items-center text-center gap-md">
+        <div class="w-16 h-16 rounded-full bg-light-whatsapp text-light-on-whatsapp flex items-center justify-center">
+          <i data-lucide="shield-check" aria-hidden="true" class="w-8 h-8"></i>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-xl" class="font-headline text-headline-xl text-light-on-surface text-balance">
+            WhatsApp verificado!
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Acesso liberado para <strong class="text-light-on-surface font-semibold">Rafael Mendes</strong> (RM Redes &amp; Telecom).
+          </p>
+        </div>
+      </section>
+
+      <div
+        role="status"
+        class="p-md rounded-lg bg-light-primary-container text-light-on-primary-container border border-light-primary/20 flex items-start gap-sm"
+      >
+        <i data-lucide="check-circle-2" aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+          Tabela B2B de instalador e 5% OFF no PIX já estão ativos para sua conta.
+        </p>
+      </div>
+
+      <section class="flex flex-col gap-sm">
+        <a
+          href="../catalog-home/CatalogoInicio.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center gap-sm h-[48px] px-lg rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar no Catálogo</span>
+        </a>
+
+        <a
+          href="../profile-view/PerfilInstalador.html"
+          class="w-full inline-flex items-center justify-center h-[44px] px-lg rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg"
+        >
+          <span data-design-text-token="label-lg">Ver meu perfil</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="text-center pt-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">
+        Sessão autenticada via (11) 98420-3110
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

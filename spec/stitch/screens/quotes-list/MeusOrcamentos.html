@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Orçamentos — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[88px]">
+
+    <!-- Top Header (Shell: header-mobile) -->
+    <header
+      data-component-id="header-mobile"
+      data-component-type="header"
+      data-component-variant="mobile"
+      class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between"
+    >
+      <a href="../catalog-home/CatalogoInicio.html" aria-label="Limão.Coom - Início" class="shrink-0 min-h-[44px] flex items-center">
+        <img src="../../images/limaocoom-logo.png" alt="Limão.Coom" width="320" height="100" fetchpriority="high" class="h-9 w-auto object-contain" />
+      </a>
+      <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+        Parceiro B2B
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <!-- Page Header + New Quote CTA -->
+      <section class="flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Meus Orçamentos
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">
+            Cotações e rascunhos por obra.
+          </p>
+        </div>
+        <a
+          href="../catalog-add-items/AdicionarItensOrcamento.html"
+          class="h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-sm inline-flex items-center gap-xs shrink-0 transition-colors duration-state-change"
+        >
+          <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm">Novo</span>
+        </a>
+      </section>
+
+      <!-- Status Filter Tabs -->
+      <section class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filtrar orçamentos por status">
+        <button type="button" data-status="todos" aria-pressed="true" onclick="filterQuotes('todos')" class="status-tab inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Todos (3)</span>
+        </button>
+        <button type="button" data-status="enviado" aria-pressed="false" onclick="filterQuotes('enviado')" class="status-tab inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Enviados (2)</span>
+        </button>
+        <button type="button" data-status="rascunho" aria-pressed="false" onclick="filterQuotes('rascunho')" class="status-tab inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Rascunhos (1)</span>
+        </button>
+      </section>
+
+      <!-- Quotes List -->
+      <section class="flex flex-col gap-lg" aria-label="Lista de orçamentos">
+
+        <!-- Quote 1 -->
+        <a href="../quotes-detail/DetalheOrcamento.html" data-status="enviado" class="quote-card p-lg rounded-xl bg-light-surface border border-light-outline-variant hover:border-light-primary flex flex-col gap-md transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">#ORC-2026-041</span>
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                Obra Escritório Paulista
+              </h2>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">
+              Enviado Wpp
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-md text-light-on-surface-muted">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">3 itens</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">14/12/2026</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 3.589,80</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4 text-light-on-surface-muted"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Quote 2 -->
+        <a href="../quotes-detail/DetalheOrcamento.html" data-status="rascunho" class="quote-card p-lg rounded-xl bg-light-surface border border-light-outline-variant hover:border-light-primary flex flex-col gap-md transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">#ORC-2026-039</span>
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                Rack Loja Shopping Morumbi
+              </h2>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+              Rascunho
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-md text-light-on-surface-muted">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">3 itens</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">09/12/2026</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 1.348,80</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4 text-light-on-surface-muted"></i>
+            </div>
+          </div>
+        </a>
+
+        <!-- Quote 3 -->
+        <a href="../quotes-detail/DetalheOrcamento.html" data-status="enviado" class="quote-card p-lg rounded-xl bg-light-surface border border-light-outline-variant hover:border-light-primary flex flex-col gap-md transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">#ORC-2026-034</span>
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                Backbone Galpão Barueri
+              </h2>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">
+              Enviado Wpp
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-md text-light-on-surface-muted">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2 itens</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">02/12/2026</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">R$ 1.529,00</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4 text-light-on-surface-muted"></i>
+            </div>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação do aplicativo" class="fixed bottom-0 left-0 right-0 z-30 h-16 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 items-center">
+      <a href="../catalog-home/CatalogoInicio.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="home" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../catalog-search/PesquisarProduto.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="search" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Busca</span>
+      </a>
+      <a href="MeusOrcamentos.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-primary">
+        <div class="relative">
+          <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orçamento</span>
+      </a>
+      <a href="../profile-view/PerfilInstalador.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function filterQuotes(status) {
+      document.querySelectorAll('.status-tab').forEach((tab) => {
+        const active = tab.dataset.status === status;
+        tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+        tab.className = active
+          ? 'status-tab inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'status-tab inline-flex items-center min-h-[44px] px-md py-xs rounded-lg bg-light-surface-subtle text-light-on-surface border border-light-outline-variant hover:bg-light-surface-secondary font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.querySelectorAll('.quote-card').forEach((card) => {
+        card.hidden = status !== 'todos' && card.dataset.status !== status;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

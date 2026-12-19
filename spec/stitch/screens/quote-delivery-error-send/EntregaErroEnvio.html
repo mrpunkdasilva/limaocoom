@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro no Envio da Entrega — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center gap-md">
+      <a
+        href="../quote-delivery/EnviarWhatsAppEntrega.html"
+        aria-label="Voltar para Entrega na Obra"
+        class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary shrink-0 transition-colors duration-state-change"
+      >
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">
+        Erro ao enviar pedido
+      </h1>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col justify-between gap-2xl">
+
+      <div class="flex flex-col gap-2xl">
+        <!-- Error Hero -->
+        <section role="alert" class="p-xl rounded-xl bg-light-error-container border border-light-error flex flex-col items-center text-center gap-md">
+          <div class="w-16 h-16 rounded-full bg-light-error text-light-on-error flex items-center justify-center">
+            <i data-lucide="truck" aria-hidden="true" class="w-8 h-8"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-error-container text-balance">
+              Não foi possível enviar para entrega
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container text-pretty">
+              Sem conexão com o WhatsApp da loja ou CEP fora da rota expressa. Seus itens e endereço continuam salvos.
+            </p>
+          </div>
+        </section>
+
+        <!-- Saved Delivery Info -->
+        <section aria-label="Dados salvos" class="p-xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">
+            Endereço salvo
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+            Rua Santa Ifigênia, 420 · CEP 01211-000
+          </span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">
+            Total no PIX: R$ 2.602,90
+          </span>
+        </section>
+      </div>
+
+      <!-- Recovery Actions -->
+      <section class="flex flex-col gap-md">
+        <a
+          href="../quote-delivery/EnviarWhatsAppEntrega.html"
+          class="w-full h-[48px] px-lg rounded-xl bg-light-whatsapp text-light-on-whatsapp hover:opacity-95 font-label text-label-lg flex items-center justify-center gap-sm transition-opacity duration-state-change"
+        >
+          <i data-lucide="refresh-cw" aria-hidden="true" class="w-5 h-5"></i>
+          <span data-design-text-token="label-lg">Tentar enviar novamente</span>
+        </a>
+
+        <a
+          href="../quote-whatsapp-preview/EnviarWhatsApp.html"
+          class="w-full h-[44px] px-lg rounded-xl bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg flex items-center justify-center gap-sm"
+        >
+          <i data-lucide="store" aria-hidden="true" class="w-4 h-4"></i>
+          <span data-design-text-token="label-lg">Trocar para Retirar na Loja</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
