@@ -6,15 +6,15 @@ import { colors } from "@/theme/tokens";
 
 export default function IndexScreen() {
   const [destination, setDestination] = useState<
-    "/(protected)/home" | "/(auth)/login" | null
+    "/(protected)/home" | "/(auth)/welcome" | null
   >(null);
 
   useEffect(() => {
     getAuthToken()
       .then((token) =>
-        setDestination(token ? "/(protected)/home" : "/(auth)/login")
+        setDestination(token ? "/(protected)/home" : "/(auth)/welcome")
       )
-      .catch(() => setDestination("/(auth)/login"));
+      .catch(() => setDestination("/(auth)/welcome"));
   }, []);
 
   if (!destination) {
