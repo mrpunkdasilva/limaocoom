@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kits Prontos para Obra — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[88px]">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="../catalog-home/CatalogoInicio.html" aria-label="Voltar para o catálogo" class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary transition-colors duration-state-change shrink-0">
+          <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">
+          Kits Prontos para Obra
+        </h1>
+      </div>
+      <a href="../catalog-cart/OrcamentoItens.html" aria-label="Ver orçamento atual" class="relative w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary transition-colors duration-state-change shrink-0">
+        <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+        <span id="header-cart-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+        Combos prontos com 5% de desconto no PIX. Veja os itens ou adicione direto ao orçamento.
+      </p>
+
+      <!-- Kits List (Progressive Disclosure) -->
+      <section class="grid grid-cols-1 gap-lg" aria-label="Lista de kits prontos">
+
+        <!-- Kit 1 -->
+        <article class="p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                Combo Obra
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Kit Passagem de Fibra Aérea
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Infraestrutura completa para link de backbone óptico.
+              </p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <i data-lucide="cable" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-light-surface-subtle border border-light-outline-variant flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">2 itens • 5% OFF</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary-container tabular-nums">R$ 1.452,55</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <a
+              href="../catalog-kit-detail/DetalheKit.html"
+              class="h-[44px] px-md rounded-lg bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-sm">Ver itens</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+            </a>
+            <button
+              type="button"
+              onclick="addKit(this, 'Kit Passagem de Fibra Aérea', 2)"
+              class="h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-sm">Adicionar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Kit 2 -->
+        <article class="p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                Mais Vendido
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Kit Rede Gigabit &amp; PoE+
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Rede interna estruturada e alimentação de pontos PoE+.
+              </p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <i data-lucide="router" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-light-surface-subtle border border-light-outline-variant flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">2 itens • 5% OFF</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary-container tabular-nums">R$ 2.602,90</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <a
+              href="../catalog-kit-detail/DetalheKit.html"
+              class="h-[44px] px-md rounded-lg bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-sm">Ver itens</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+            </a>
+            <button
+              type="button"
+              onclick="addKit(this, 'Kit Rede Gigabit & PoE+', 2)"
+              class="h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-sm">Adicionar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Kit 3 -->
+        <article class="p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                Alta Performance
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Kit Infra Audiovisual 4K Pro
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Transmissão sem perdas para auditórios e salas de reunião.
+              </p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <i data-lucide="monitor-speaker" aria-hidden="true" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-light-surface-subtle border border-light-outline-variant flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">3 itens • 5% OFF</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary-container tabular-nums">R$ 1.225,21</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <a
+              href="../catalog-kit-detail/DetalheKit.html"
+              class="h-[44px] px-md rounded-lg bg-light-surface-subtle border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-sm">Ver itens</span>
+              <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+            </a>
+            <button
+              type="button"
+              onclick="addKit(this, 'Kit Infra Audiovisual 4K Pro', 3)"
+              class="h-[44px] px-md rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-sm flex items-center justify-center gap-xs transition-colors duration-state-change"
+            >
+              <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+              <span data-design-text-token="label-sm">Adicionar</span>
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="kit-toast" hidden role="status" aria-live="polite" class="fixed bottom-[76px] left-xl right-xl z-40 p-md rounded-lg bg-light-on-surface text-light-surface flex items-center justify-between gap-md shadow-md">
+      <div class="flex items-center gap-sm">
+        <i data-lucide="check-circle-2" aria-hidden="true" class="w-4 h-4 text-light-primary-container shrink-0"></i>
+        <span id="kit-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm">Kit adicionado ao orçamento</span>
+      </div>
+      <a href="../catalog-cart/OrcamentoItens.html" class="font-label text-label-sm text-light-primary-container underline shrink-0 min-h-[44px] flex items-center">
+        <span data-design-text-token="label-sm">Ver itens</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação do aplicativo" class="fixed bottom-0 left-0 right-0 z-30 h-16 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 items-center">
+      <a href="../catalog-home/CatalogoInicio.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-primary">
+        <i data-lucide="home" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../catalog-search/PesquisarProduto.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="search" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Busca</span>
+      </a>
+      <a href="../catalog-cart/OrcamentoItens.html" class="relative flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <div class="relative">
+          <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+          <span id="nav-cart-count" data-design-text-token="label-sm" class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orçamento</span>
+      </a>
+      <a href="../profile-view/PerfilInstalador.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let cartCount = 2;
+    let toastTimer = null;
+
+    function addKit(btn, kitTitle, qty) {
+      cartCount += qty;
+      document.getElementById('header-cart-count').textContent = String(cartCount);
+      document.getElementById('nav-cart-count').textContent = String(cartCount);
+
+      const labelSpan = btn.querySelector('span[data-design-text-token]');
+      if (labelSpan) labelSpan.textContent = 'Kit Adicionado!';
+      btn.disabled = true;
+
+      const toast = document.getElementById('kit-toast');
+      document.getElementById('kit-toast-text').textContent = kitTitle + ' adicionado';
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
