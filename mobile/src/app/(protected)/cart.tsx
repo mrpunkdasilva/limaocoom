@@ -3,6 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { MobileHeader } from "@/components/catalog/MobileHeader";
 import {
   Badge,
   Button,
@@ -17,7 +18,6 @@ import { t } from "@/i18n";
 import { useAppState } from "@/store/AppStateContext";
 import { colors, radius, spacing, typography } from "@/theme/tokens";
 import { formatCurrency } from "@/utils/format";
-import { openWhatsApp } from "@/utils/whatsapp";
 
 export default function CartScreen() {
   const router = useRouter();
@@ -27,8 +27,6 @@ export default function CartScreen() {
     updateCartQuantity,
     removeFromCart,
     clearCart,
-    addQuote,
-    profile,
   } = useAppState();
 
   const [couponInput, setCouponInput] = useState("");
@@ -41,7 +39,9 @@ export default function CartScreen() {
   const couponDiscountAmount = appliedCoupon
     ? (cartTotal * appliedCoupon.discountPercent) / 100
     : 0;
-  const subtotalWithDiscount = Math.max(0, cartTotal - couponDiscountAmount);
+  const afterCoupon = Math.max(0, cartTotal - couponDiscountAmount);
+  const pixDiscountAmount = afterCoupon * 0.05;
+  const totalPix = Math.max(0, afterCoupon - pixDiscountAmount);
 
   const handleApplyCoupon = () => {
     setCouponError(undefined);
@@ -57,76 +57,57 @@ export default function CartScreen() {
     }
   };
 
-  const handleSendWhatsApp = () => {
-    addQuote({
-      title: `Cotação Limão - ${new Date().toLocaleDateString("pt-BR")}`,
-      total: subtotalWithDiscount,
-      status: "sent",
-      itemsCount: cartItems.length,
-      items: cartItems.map((i) => ({
-        name: i.name,
-        quantity: i.quantity,
-        price: i.price,
-      })),
-    });
-
-    let message =
-      "Olá, sou instalador e gostaria de fechar o seguinte orçamento do APP Limão.Coom:\n\n";
-    if (profile.name) {
-      message += `*Instalador: ${profile.name}${profile.company ? ` - ${profile.company}` : ""}*\n\n`;
-    }
-    cartItems.forEach((item) => {
-      message += `- ${item.quantity}x ${item.name} (${formatCurrency(item.price)})\n`;
-    });
-    if (appliedCoupon) {
-      message += `\n*Cupom Aplicado: ${appliedCoupon.code} (${appliedCoupon.discountPercent}% OFF)*`;
-    }
-    message += `\n*Total Final Limão: ${formatCurrency(subtotalWithDiscount)}*`;
-    message += "\n\nGostaria de negociar condições de pagamento no Pix e verificar estoque.";
-
-    void openWhatsApp(message);
-  };
-
   if (cartItems.length === 0) {
     return (
-      <SafeAreaView style={styles.emptySafeArea} edges={["top", "left", "right"]}>
-        <Card style={styles.emptyCard}>
-          <CardHeader style={styles.emptyHeader}>
-            <View style={styles.emptyIconCircle}>
-              <Ionicons name="cart-outline" size={36} color={colors.mutedForeground} />
-            </View>
-            <CardTitle>{t("cart.emptyTitle")}</CardTitle>
-            <CardDescription>{t("cart.emptyDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button
-              title={t("cart.goToCatalog")}
-              onPress={() => router.push("/(protected)/search")}
-            />
-          </CardContent>
-        </Card>
+      <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
+        <MobileHeader />
+        <View style={styles.emptyWrap}>
+          <Card style={styles.emptyCard}>
+            <CardHeader style={styles.emptyHeader}>
+              <View style={styles.emptyIconCircle}>
+                <Ionicons name="cart-outline" size={36} color={colors.mutedForeground} />
+              </View>
+              <CardTitle>Seu orçamento está vazio</CardTitle>
+              <CardDescription>
+                Adicione cabos, switches ou kits do catálogo para montar sua cotação.
+              </CardDescription>
+            </CardHeader>
+            <CardContent style={styles.emptyActions}>
+              <Button
+                title="Explorar Catálogo"
+                onPress={() => router.push("/(protected)/search")}
+              />
+              <Button
+                title="Ver Meus Orçamentos"
+                variant="outline"
+                onPress={() => router.push("/(protected)/quotes")}
+              />
+            </CardContent>
+          </Card>
+        </View>
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <Text style={styles.title}>{t("cart.title")}</Text>
-          <Text style={styles.subtitle}>{t("cart.subtitle")}</Text>
-        </View>
+      <MobileHeader />
 
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionLabel}>
-            {t("cart.selectedItems", { count: cartItems.length })}
-          </Text>
-          <Button
-            title={t("cart.clearBudget")}
-            variant="ghost"
-            size="sm"
-            onPress={clearCart}
-          />
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <View style={styles.headerRow}>
+          <View style={styles.headerText}>
+            <Text style={styles.title}>Meu Orçamento</Text>
+            <Text style={styles.subtitle}>{cartItems.length} itens selecionados</Text>
+          </View>
+          <View style={styles.headerActions}>
+            <Pressable
+              onPress={() => router.push("/(protected)/quotes")}
+              style={styles.quotesLinkBtn}
+            >
+              <Text style={styles.quotesLinkText}>Meus Orçamentos</Text>
+            </Pressable>
+            <Button title="Limpar" variant="ghost" size="sm" onPress={clearCart} />
+          </View>
         </View>
 
         <View style={styles.itemsList}>
@@ -150,14 +131,13 @@ export default function CartScreen() {
                     accessibilityLabel={item.name}
                   />
                   <View style={styles.itemInfo}>
+                    <Text style={styles.itemSku}>SKU: {item.sku}</Text>
                     <Text style={styles.itemName} numberOfLines={2}>
                       {item.name}
                     </Text>
                     <Text style={styles.itemUnitPrice}>
-                      {formatCurrency(item.price)}
-                      {t("cart.perUnit")}
+                      {formatCurrency(item.price)} / un
                     </Text>
-                    <Text style={styles.itemDetailsHint}>{t("common.details")}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color={colors.mutedForeground} />
                 </Pressable>
@@ -243,37 +223,50 @@ export default function CartScreen() {
         {/* Summary Section */}
         <Card>
           <CardHeader>
-            <CardTitle>{t("cart.budgetSummary")}</CardTitle>
+            <CardTitle>Resumo do Orçamento</CardTitle>
           </CardHeader>
           <CardContent style={styles.summaryContent}>
             <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>{t("cart.productsSubtotal")}</Text>
+              <Text style={styles.summaryLabel}>Subtotal dos equipamentos</Text>
               <Text style={styles.summaryValue}>{formatCurrency(cartTotal)}</Text>
             </View>
-            {appliedCoupon ? (
-              <View style={styles.summaryRow}>
-                <Text style={styles.summaryDiscountLabel}>
-                  {t("cart.couponDiscount", { code: appliedCoupon.code })}
-                </Text>
-                <Text style={styles.summaryDiscountValue}>
-                  -{formatCurrency(couponDiscountAmount)}
-                </Text>
-              </View>
-            ) : null}
+            <View style={styles.summaryRow}>
+              <Text style={styles.summaryDiscountLabel}>Desconto do cupom</Text>
+              <Text style={styles.summaryDiscountValue}>
+                -{formatCurrency(couponDiscountAmount)}
+              </Text>
+            </View>
+            <View style={styles.summaryRow}>
+              <Text style={styles.summaryDiscountLabel}>Desconto PIX (5%)</Text>
+              <Text style={styles.summaryDiscountValue}>
+                -{formatCurrency(pixDiscountAmount)}
+              </Text>
+            </View>
             <View style={styles.totalDivider} />
             <View style={styles.summaryRow}>
-              <Text style={styles.finalTotalLabel}>{t("cart.pixTotal")}</Text>
-              <Text style={styles.finalTotalValue}>{formatCurrency(subtotalWithDiscount)}</Text>
+              <Text style={styles.finalTotalLabel}>Total no PIX</Text>
+              <Text style={styles.finalTotalValue}>{formatCurrency(totalPix)}</Text>
             </View>
-            <Text style={styles.summaryNote}>{t("cart.finalConditions")}</Text>
 
             <Button
-              title={t("cart.sendWhatsApp")}
+              title="Enviar Orçamento no WhatsApp"
               variant="whatsapp"
               size="lg"
-              onPress={handleSendWhatsApp}
+              onPress={() =>
+                router.push({
+                  pathname: "/(protected)/cart/whatsapp",
+                  params: {
+                    totalPix: String(totalPix.toFixed(2)),
+                    couponCode: appliedCoupon?.code ?? "",
+                  },
+                })
+              }
             />
-            <Text style={styles.stockInfo}>{t("cart.stockInfo")}</Text>
+            <Button
+              title="Continuar adicionando equipamentos"
+              variant="outline"
+              onPress={() => router.push("/(protected)/search")}
+            />
           </CardContent>
         </Card>
       </ScrollView>
@@ -286,11 +279,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  emptySafeArea: {
+  emptyWrap: {
     flex: 1,
     justifyContent: "center",
     padding: spacing.lg,
-    backgroundColor: colors.background,
   },
   emptyCard: {
     borderColor: colors.border,
@@ -307,13 +299,39 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: spacing.sm,
   },
+  emptyActions: {
+    gap: spacing.sm,
+  },
   scrollContent: {
     padding: spacing.lg,
     gap: spacing.lg,
     paddingBottom: spacing.xl,
   },
-  header: {
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.sm,
+  },
+  headerText: {
+    gap: 2,
+    flex: 1,
+  },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.xs,
+  },
+  quotesLinkBtn: {
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 6,
+    borderRadius: radius.full,
+    backgroundColor: colors.accent,
+  },
+  quotesLinkText: {
+    ...typography.xs,
+    fontWeight: "600",
+    color: colors.primary,
   },
   title: {
     ...typography.xl,
@@ -321,18 +339,7 @@ const styles = StyleSheet.create({
     color: colors.foreground,
   },
   subtitle: {
-    ...typography.sm,
-    color: colors.mutedForeground,
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  sectionLabel: {
     ...typography.xs,
-    fontWeight: "700",
-    textTransform: "uppercase",
     color: colors.mutedForeground,
   },
   itemsList: {
@@ -356,6 +363,11 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 2,
   },
+  itemSku: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: colors.mutedForeground,
+  },
   itemName: {
     ...typography.sm,
     fontWeight: "600",
@@ -364,12 +376,6 @@ const styles = StyleSheet.create({
   itemUnitPrice: {
     ...typography.xs,
     color: colors.mutedForeground,
-  },
-  itemDetailsHint: {
-    ...typography.xs,
-    fontWeight: "600",
-    color: colors.primary,
-    marginTop: 2,
   },
   itemBottomRow: {
     flexDirection: "row",
@@ -481,14 +487,5 @@ const styles = StyleSheet.create({
     ...typography.xl,
     fontWeight: "800",
     color: colors.primary,
-  },
-  summaryNote: {
-    ...typography.xs,
-    color: colors.mutedForeground,
-  },
-  stockInfo: {
-    ...typography.xs,
-    color: colors.mutedForeground,
-    textAlign: "center",
   },
 });

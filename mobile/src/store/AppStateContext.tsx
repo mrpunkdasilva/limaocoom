@@ -13,6 +13,8 @@ export interface CartItem {
 }
 
 export interface QuoteItem {
+  id?: string;
+  sku?: string;
   name: string;
   quantity: number;
   price: number;
@@ -20,6 +22,7 @@ export interface QuoteItem {
 
 export interface Quote {
   id: string;
+  code: string;
   title: string;
   createdAt: string;
   total: number;
@@ -49,14 +52,41 @@ const DEFAULT_PROFILE: InstallerProfile = {
 const INITIAL_QUOTES: Quote[] = [
   {
     id: "q-101",
-    title: "Instalação Fibra Condomínio Sol",
-    createdAt: new Date(Date.now() - 86400000 * 2).toLocaleDateString("pt-BR"),
-    total: 3001.27,
+    code: "#ORC-2026-041",
+    title: "Obra Escritório Paulista",
+    createdAt: "14/12/2026",
+    total: 3410.31,
+    status: "sent",
+    itemsCount: 3,
+    items: [
+      { id: "p1", sku: "23400148", name: "Cabo Lan Furukawa SohoPlus Cat.6 305m", quantity: 2, price: 1518.1 },
+      { id: "p4", sku: "NET-SW8POE", name: "Switch Gerenciável 8 Portas Gigabit PoE+ 130W", quantity: 1, price: 890.0 },
+    ],
+  },
+  {
+    id: "q-102",
+    code: "#ORC-2026-039",
+    title: "Rack Loja Shopping Morumbi",
+    createdAt: "09/12/2026",
+    total: 1281.36,
+    status: "draft",
+    itemsCount: 3,
+    items: [
+      { id: "p8", sku: "CAB-RJ45-100", name: "Conector RJ45 Cat.6 (100un)", quantity: 2, price: 118.0 },
+      { id: "p9", sku: "CAB-PP24-C6", name: "Patch Panel 24 Portas Cat.6", quantity: 1, price: 329.9 },
+    ],
+  },
+  {
+    id: "q-103",
+    code: "#ORC-2026-034",
+    title: "Backbone Galpão Barueri",
+    createdAt: "02/12/2026",
+    total: 1452.55,
     status: "sent",
     itemsCount: 2,
     items: [
-      { name: "Cabo Lan Furukawa SohoPlus Cat.6 305m", quantity: 1, price: 1518.1 },
-      { name: "Bobina Fibra 12FO ASU 80 WEC 3KM", quantity: 1, price: 1483.17 },
+      { id: "p2", sku: "FIB-12FO-3K", name: "Bobina Fibra 12FO ASU 80 WEC 3KM", quantity: 1, price: 1483.17 },
+      { id: "p5", sku: "FIB-CTO-16", name: "Caixa de Terminação Óptica CTO 16 Portas SC/APC", quantity: 1, price: 215.5 },
     ],
   },
 ];
@@ -71,7 +101,7 @@ interface AppStateContextValue {
   updateCartQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
   quotes: Quote[];
-  addQuote: (quote: Omit<Quote, "id" | "createdAt">) => void;
+  addQuote: (quote: Omit<Quote, "id" | "code" | "createdAt">) => string;
   deleteQuote: (id: string) => void;
   profile: InstallerProfile;
   updateProfile: (next: InstallerProfile) => void;
@@ -135,15 +165,19 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setCartItems([]);
   }, []);
 
-  const addQuote = useCallback((quoteData: Omit<Quote, "id" | "createdAt">) => {
+  const addQuote = useCallback((quoteData: Omit<Quote, "id" | "code" | "createdAt">) => {
+    const suffix = Date.now().toString().slice(-3);
+    const code = `#ORC-2026-${suffix}`;
     setQuotes((prev) => [
       {
         ...quoteData,
         id: `q-${Date.now().toString().slice(-4)}`,
+        code,
         createdAt: new Date().toLocaleDateString("pt-BR"),
       },
       ...prev,
     ]);
+    return code;
   }, []);
 
   const deleteQuote = useCallback((id: string) => {
