@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento Enviado — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a
+    href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between">
+      <a href="../catalog-home/CatalogoInicio.html" aria-label="Limão.Coom - Início" class="shrink-0 min-h-[44px] flex items-center">
+        <img src="../../images/limaocoom-logo.png" alt="Limão.Coom" width="320" height="100" fetchpriority="high" class="h-9 w-auto object-contain" />
+      </a>
+      <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+        Parceiro B2B
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col justify-between gap-2xl">
+
+      <div class="flex flex-col gap-2xl">
+        <!-- Confirmation Hero -->
+        <section aria-live="polite" class="p-xl rounded-xl bg-light-primary-container border border-light-outline-variant flex flex-col items-center text-center gap-md">
+          <div class="w-16 h-16 rounded-full bg-light-whatsapp text-light-on-whatsapp flex items-center justify-center">
+            <i data-lucide="check" aria-hidden="true" class="w-8 h-8"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container tabular-nums">
+              #ORC-2026-042
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary-container text-balance">
+              Orçamento enviado para a Limão!
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container text-pretty">
+              Um consultor confirmará o estoque e enviará a chave PIX no seu WhatsApp.
+            </p>
+          </div>
+        </section>
+
+        <!-- Dispatch Summary Card -->
+        <section aria-label="Resumo do envio" class="p-xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Equipamentos</span>
+            <span data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface tabular-nums">2 itens (2 un)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Recebimento</span>
+            <span data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface">Retirar na Loja Limão</span>
+          </div>
+          <div class="pt-md border-t border-light-outline-variant flex items-baseline justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total no PIX</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary-container tabular-nums">R$ 2.602,90</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Actions -->
+      <section class="flex flex-col gap-md">
+        <a
+          href="https://wa.me/551132293799"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full h-[48px] px-lg rounded-lg bg-light-whatsapp text-light-on-whatsapp hover:opacity-95 font-label text-label-lg flex items-center justify-center gap-sm transition-opacity duration-state-change"
+        >
+          <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i>
+          <span data-design-text-token="label-lg">Reabrir conversa no WhatsApp</span>
+        </a>
+
+        <a
+          href="../quotes-list/MeusOrcamentos.html"
+          class="w-full h-[44px] px-lg rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg flex items-center justify-center gap-sm"
+        >
+          <i data-lucide="file-text" aria-hidden="true" class="w-4 h-4"></i>
+          <span data-design-text-token="label-lg">Ver em Meus Orçamentos</span>
+        </a>
+
+        <a
+          href="../catalog-home/CatalogoInicio.html"
+          class="w-full h-[44px] px-lg rounded-lg text-light-primary hover:bg-light-primary-container font-label text-label-sm flex items-center justify-center"
+        >
+          <span data-design-text-token="label-sm">Voltar ao Catálogo</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

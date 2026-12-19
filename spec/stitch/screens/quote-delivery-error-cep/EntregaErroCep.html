@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega na Obra — Erro CEP — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center gap-md">
+      <a
+        href="../quote-delivery/EnviarWhatsAppEntrega.html"
+        aria-label="Voltar para Entrega na Obra"
+        class="w-11 h-11 rounded-full bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary shrink-0 transition-colors duration-state-change"
+      >
+        <i data-lucide="arrow-left" aria-hidden="true" class="w-5 h-5"></i>
+      </a>
+      <div class="flex flex-col min-w-0">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">
+          Enviar no WhatsApp
+        </h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">
+          2 itens · R$ 2.602,90 no PIX
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl pb-2xl">
+
+      <!-- Error Alert Banner -->
+      <div role="alert" class="p-lg rounded-xl bg-light-error-container border border-light-error flex items-start gap-md">
+        <i data-lucide="alert-circle" aria-hidden="true" class="w-5 h-5 text-light-on-error-container shrink-0 mt-0.5"></i>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container">
+          Confira o CEP da obra antes de enviar o orçamento.
+        </p>
+      </div>
+
+      <!-- Delivery Fields (CEP Error) -->
+      <section aria-label="Dados para entrega na obra" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="delivery-cep" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+            CEP da obra
+          </label>
+          <input
+            id="delivery-cep"
+            type="text"
+            inputmode="numeric"
+            value="0121"
+            aria-invalid="true"
+            aria-describedby="err-cep"
+            class="w-full h-[48px] px-lg rounded-xl bg-light-error-container border border-light-error font-body text-body-md text-light-on-error-container focus:outline-none focus:ring-1 focus:ring-light-error tabular-nums"
+          />
+          <p id="err-cep" role="alert" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+            Informe um CEP válido com 8 dígitos (ex.: 01211-000).
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="delivery-address" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+            Endereço e número
+          </label>
+          <input
+            id="delivery-address"
+            type="text"
+            value="Rua Santa Ifigênia, 420"
+            class="w-full h-[48px] px-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant font-body text-body-md text-light-on-surface"
+          />
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="delivery-receiver" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+            Quem recebe na obra
+          </label>
+          <input
+            id="delivery-receiver"
+            type="text"
+            value="Rafael Mendes (Obra Centro)"
+            class="w-full h-[48px] px-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant font-body text-body-md text-light-on-surface"
+          />
+        </div>
+      </section>
+
+      <!-- Primary Action -->
+      <section class="flex flex-col gap-md">
+        <a
+          href="../quote-delivery/EnviarWhatsAppEntrega.html"
+          class="w-full h-[48px] px-lg rounded-xl bg-light-whatsapp text-light-on-whatsapp hover:opacity-95 font-label text-label-lg flex items-center justify-center gap-sm transition-opacity duration-state-change"
+        >
+          <i data-lucide="send" aria-hidden="true" class="w-5 h-5"></i>
+          <span data-design-text-token="label-lg">Abrir no WhatsApp da Limão</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-20 scroll-pb-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Orçamento — Limão.Coom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-lg focus:py-sm focus:rounded-lg focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-sm">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="min-h-screen flex flex-col bg-light-surface pb-[96px]">
+
+    <!-- Top Header (Shell: header-mobile) -->
+    <header
+      data-component-id="header-mobile"
+      data-component-type="header"
+      data-component-variant="mobile"
+      class="sticky top-0 z-30 w-full h-16 px-xl bg-light-surface border-b border-light-outline-variant flex items-center justify-between"
+    >
+      <a href="../catalog-home/CatalogoInicio.html" aria-label="Limão.Coom - Início" class="shrink-0 min-h-[44px] flex items-center">
+        <img src="../../images/limaocoom-logo.png" alt="Limão.Coom" width="320" height="100" fetchpriority="high" class="h-9 w-auto object-contain" />
+      </a>
+      <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+        Parceiro B2B
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content" class="flex-1 px-xl py-xl flex flex-col gap-2xl">
+
+      <!-- Page Header -->
+      <section class="flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Meu Orçamento
+          </h1>
+          <p id="cart-items-subtitle" role="status" aria-live="polite" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">
+            2 itens selecionados
+          </p>
+        </div>
+        <button
+          id="clear-cart-btn"
+          type="button"
+          onclick="clearCart()"
+          class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded-lg text-light-error hover:bg-light-error-container font-label text-label-sm transition-colors duration-state-change"
+        >
+          <i data-lucide="trash-2" aria-hidden="true" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm">Limpar</span>
+        </button>
+      </section>
+
+      <!-- Active Cart Content -->
+      <div id="cart-active-content" class="flex flex-col gap-xl">
+
+        <!-- Selected Items List -->
+        <section id="cart-items-list" class="flex flex-col gap-md" aria-label="Itens do orçamento">
+
+          <!-- Item 1 -->
+          <article id="item-1" class="p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex items-start gap-md min-w-0">
+                <div class="w-12 h-12 rounded-lg bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                  <i data-lucide="cable" aria-hidden="true" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SKU: CAB-CAT6-305AZ</span>
+                  <a href="../catalog-product-detail/DetalheProduto.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">
+                    <span data-design-text-token="label-lg">Cabo Cat.6 U/UTP 305m Furukawa Azul</span>
+                  </a>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">R$ 849,90 / un</span>
+                </div>
+              </div>
+              <button type="button" onclick="removeItem(1)" aria-label="Remover Cabo Cat.6 do orçamento" class="w-11 h-11 rounded-lg text-light-on-surface-muted hover:text-light-error hover:bg-light-error-container flex items-center justify-center shrink-0">
+                <i data-lucide="x" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant">
+              <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle">
+                <button type="button" onclick="updateQty(1, -1)" aria-label="Diminuir quantidade" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                  <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+                </button>
+                <span id="qty-1" data-design-text-token="mono-md" class="w-10 text-center font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+                <button type="button" onclick="updateQty(1, 1)" aria-label="Aumentar quantidade" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                  <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <span id="subtotal-1" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">R$ 849,90</span>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article id="item-2" class="p-lg rounded-xl bg-light-surface border border-light-outline-variant flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex items-start gap-md min-w-0">
+                <div class="w-12 h-12 rounded-lg bg-light-surface-subtle border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                  <i data-lucide="server" aria-hidden="true" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SKU: SW-24G-POE</span>
+                  <a href="../catalog-product-detail/DetalheProduto.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">
+                    <span data-design-text-token="label-lg">Switch 24 Portas Gigabit PoE+ Gerenciável</span>
+                  </a>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted tabular-nums">R$ 1.890,00 / un</span>
+                </div>
+              </div>
+              <button type="button" onclick="removeItem(2)" aria-label="Remover Switch 24 Portas do orçamento" class="w-11 h-11 rounded-lg text-light-on-surface-muted hover:text-light-error hover:bg-light-error-container flex items-center justify-center shrink-0">
+                <i data-lucide="x" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant">
+              <div class="inline-flex items-center rounded-lg border border-light-outline-variant bg-light-surface-subtle">
+                <button type="button" onclick="updateQty(2, -1)" aria-label="Diminuir quantidade" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-l-lg">
+                  <i data-lucide="minus" aria-hidden="true" class="w-4 h-4"></i>
+                </button>
+                <span id="qty-2" data-design-text-token="mono-md" class="w-10 text-center font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+                <button type="button" onclick="updateQty(2, 1)" aria-label="Aumentar quantidade" class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-secondary rounded-r-lg">
+                  <i data-lucide="plus" aria-hidden="true" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <span id="subtotal-2" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">R$ 1.890,00</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Discount Coupon -->
+        <section class="p-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-sm">
+          <label for="coupon-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+            Possui Cupom de Desconto?
+          </label>
+          <div class="flex items-center gap-sm">
+            <input
+              id="coupon-input"
+              type="text"
+              placeholder="Ex: PRIMEIRAOBRA"
+              class="flex-1 h-[44px] px-md rounded-lg bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-muted uppercase focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+            <button
+              type="button"
+              onclick="applyCoupon()"
+              class="h-[44px] px-lg rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-secondary font-label text-label-sm shrink-0"
+            >
+              <span data-design-text-token="label-sm">Aplicar</span>
+            </button>
+          </div>
+          <p id="coupon-feedback" role="status" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container"></p>
+        </section>
+
+        <!-- Summary Totals -->
+        <section class="p-lg rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Resumo do Orçamento
+          </h2>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Subtotal dos equipamentos</span>
+              <span id="summary-subtotal" data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-surface tabular-nums">R$ 2.739,90</span>
+            </div>
+            <div id="coupon-row" hidden class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">Desconto do cupom</span>
+              <span id="summary-coupon" data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-primary-container tabular-nums">- R$ 0,00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">Desconto PIX (5%)</span>
+              <span id="summary-pix-discount" data-design-text-token="body-lg-medium" class="font-body text-body-lg-medium text-light-on-primary-container tabular-nums">- R$ 137,00</span>
+            </div>
+            <div class="pt-md border-t border-light-outline-variant flex items-baseline justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total no PIX</span>
+              <span id="summary-total" data-design-text-token="headline-xl" class="font-headline text-headline-xl text-light-on-primary-container tabular-nums">R$ 2.602,90</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary CTA -->
+        <section class="flex flex-col gap-sm">
+          <a
+            href="../quote-whatsapp-preview/EnviarWhatsApp.html"
+            class="w-full h-[48px] px-lg rounded-lg bg-light-whatsapp text-light-on-whatsapp hover:opacity-95 font-label text-label-lg flex items-center justify-center gap-sm transition-opacity duration-state-change"
+          >
+            <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i>
+            <span data-design-text-token="label-lg">Enviar Orçamento no WhatsApp</span>
+          </a>
+          <a
+            href="../catalog-home/CatalogoInicio.html"
+            class="w-full h-[44px] px-lg rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle font-label text-label-sm flex items-center justify-center"
+          >
+            <span data-design-text-token="label-sm">Continuar adicionando equipamentos</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Empty State (hidden by default) -->
+      <section id="cart-empty-state" hidden class="p-2xl rounded-xl bg-light-surface-subtle border border-light-outline-variant flex flex-col items-center text-center gap-md">
+        <div class="w-16 h-16 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface-muted">
+          <i data-lucide="file-text" aria-hidden="true" class="w-7 h-7"></i>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Seu orçamento está vazio
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+            Adicione cabos, switches ou kits do catálogo para montar sua cotação.
+          </p>
+        </div>
+        <a
+          href="../catalog-home/CatalogoInicio.html"
+          class="h-[44px] px-xl rounded-lg bg-light-primary text-light-on-primary hover:bg-brand-primary-hover font-label text-label-lg inline-flex items-center justify-center"
+        >
+          <span data-design-text-token="label-lg">Explorar Catálogo</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação do aplicativo" class="fixed bottom-0 left-0 right-0 z-30 h-16 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 items-center">
+      <a href="../catalog-home/CatalogoInicio.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="home" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../catalog-search/PesquisarProduto.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="search" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Busca</span>
+      </a>
+      <a href="OrcamentoItens.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-primary">
+        <div class="relative">
+          <i data-lucide="file-text" aria-hidden="true" class="w-5 h-5"></i>
+          <span id="nav-cart-count" data-design-text-token="label-sm" class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orçamento</span>
+      </a>
+      <a href="../profile-view/PerfilInstalador.html" class="flex flex-col items-center justify-center gap-xs min-h-[44px] text-light-on-surface-muted hover:text-light-on-surface">
+        <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const items = {
+      1: { price: 849.90, qty: 1, active: true },
+      2: { price: 1890.00, qty: 1, active: true }
+    };
+    let couponRate = 0;
+
+    function formatBRL(value) {
+      return 'R$ ' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function recalculate() {
+      let subtotal = 0;
+      let totalCount = 0;
+      for (const id of [1, 2]) {
+        const el = document.getElementById('item-' + id);
+        if (items[id].active && items[id].qty > 0) {
+          el.hidden = false;
+          const lineTotal = items[id].price * items[id].qty;
+          subtotal += lineTotal;
+          totalCount += items[id].qty;
+          document.getElementById('qty-' + id).textContent = String(items[id].qty);
+          document.getElementById('subtotal-' + id).textContent = formatBRL(lineTotal);
+        } else {
+          el.hidden = true;
+        }
+      }
+
+      const activeContent = document.getElementById('cart-active-content');
+      const emptyState = document.getElementById('cart-empty-state');
+      const clearBtn = document.getElementById('clear-cart-btn');
+      const subtitle = document.getElementById('cart-items-subtitle');
+      const navBadge = document.getElementById('nav-cart-count');
+
+      if (totalCount === 0) {
+        activeContent.hidden = true;
+        emptyState.hidden = false;
+        clearBtn.hidden = true;
+        subtitle.textContent = 'Nenhum item selecionado';
+        navBadge.hidden = true;
+        return;
+      }
+
+      activeContent.hidden = false;
+      emptyState.hidden = true;
+      clearBtn.hidden = false;
+      navBadge.hidden = false;
+      navBadge.textContent = String(totalCount);
+      subtitle.textContent = totalCount + (totalCount === 1 ? ' item selecionado para cotação' : ' itens selecionados para cotação');
+
+      const couponDiscount = subtotal * couponRate;
+      const afterCoupon = subtotal - couponDiscount;
+      const pixDiscount = afterCoupon * 0.05;
+      const finalTotal = afterCoupon - pixDiscount;
+
+      document.getElementById('summary-subtotal').textContent = formatBRL(subtotal);
+      document.getElementById('coupon-row').hidden = couponRate === 0;
+      document.getElementById('summary-coupon').textContent = '- ' + formatBRL(couponDiscount);
+      document.getElementById('summary-pix-discount').textContent = '- ' + formatBRL(pixDiscount);
+      document.getElementById('summary-total').textContent = formatBRL(finalTotal);
+    }
+
+    function updateQty(id, delta) {
+      items[id].qty += delta;
+      if (items[id].qty <= 0) {
+        items[id].active = false;
+      }
+      recalculate();
+    }
+
+    function removeItem(id) {
+      items[id].active = false;
+      items[id].qty = 0;
+      recalculate();
+    }
+
+    function clearCart() {
+      items[1].active = false;
+      items[1].qty = 0;
+      items[2].active = false;
+      items[2].qty = 0;
+      recalculate();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const feedback = document.getElementById('coupon-feedback');
+      if (code === 'PRIMEIRAOBRA') {
+        couponRate = 0.05;
+        feedback.textContent = 'Cupom PRIMEIRAOBRA aplicado (5% OFF).';
+        feedback.className = 'font-label text-label-sm text-light-on-primary-container';
+        feedback.hidden = false;
+      } else if (code === 'INSTALADORVIP') {
+        couponRate = 0.10;
+        feedback.textContent = 'Cupom INSTALADORVIP aplicado (10% OFF).';
+        feedback.className = 'font-label text-label-sm text-light-on-primary-container';
+        feedback.hidden = false;
+      } else {
+        couponRate = 0;
+        feedback.textContent = 'Cupom inválido. Tente PRIMEIRAOBRA ou INSTALADORVIP.';
+        feedback.className = 'font-label text-label-sm text-light-error';
+        feedback.hidden = false;
+      }
+      recalculate();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
